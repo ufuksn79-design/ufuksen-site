@@ -11,6 +11,14 @@
  * "5 gün boyunca kendi projenizde deneyin. Tasarım, 3B, render, proje kaydı
  * ve GLB açık". Yazılarda 5 gün yazıyor; diğer sitelere de bildirildi.
  *
+ * 22 KASIM DÜZELTMESİ — Search Console "Videolar" raporu iki uyarı verdi:
+ * "uploadDate datetime özelliğinde zaman dilimi eksik" ve "uploadDate için
+ * geçersiz datetime değeri". Sebep bendeydi: alan "2026-11-01" gibi saat
+ * dilimsiz ve üstelik gerçek olmayan bir tarihle yazılmıştı. Dokuz videonun
+ * GERÇEK yükleme tarihi YouTube izleme sayfalarından okundu ve saat
+ * dilimiyle birlikte (ISO 8601) yazıldı. Tarih uydurulmaz: video eklenirse
+ * tarihi yine kaynağından alınır.
+ *
  * Kullanılan doğrulanmış ürün bilgileri: 245 hazır modül, 386 kapak modeli,
  * kesim listesi (kenar bandı + damar yönü), plaka yerleşimi, delik tablosu,
  * DXF / parça başına DXF, NC (G-kodu), etiket, montaj sayfası, teklif, render.
@@ -76,9 +84,9 @@ const YAZILAR = [
     excerpt:
       "Duvar ölçüsünden üretim dosyasına: mutfak çiziminde hangi adım nerede tıkanır, SketchUp ile hazır program arasındaki fark nedir, program seçerken neye bakılır?",
     videolar: [
-      { id: "O5aHif_8cjo", baslik: "Mutfak Duvarını Saniyeler İçinde Çiz", aciklama: "Mutfak planında duvarın ölçüyle kurulması.", tarih: "2026-11-01" },
-      { id: "ljXD9klDDGY", baslik: "Mutfak Planı: Duvarı Çiz, Favorilerden Sürükle Bırak", aciklama: "Duvar çizildikten sonra modüllerin plana dizilmesi.", tarih: "2026-11-01" },
-      { id: "k2f6FZZqZkM", baslik: "Mutfak Programı — Kiriş varsa davlumbaz bacası ne olur?", aciklama: "Kirişli mutfakta davlumbaz bacasının çözümü.", tarih: "2026-11-01" },
+      { id: "O5aHif_8cjo", baslik: "Mutfak Duvarını Saniyeler İçinde Çiz", aciklama: "Mutfak planında duvarın ölçüyle kurulması.", tarih: "2026-11-08T11:24:18-08:00" },
+      { id: "ljXD9klDDGY", baslik: "Mutfak Planı: Duvarı Çiz, Favorilerden Sürükle Bırak", aciklama: "Duvar çizildikten sonra modüllerin plana dizilmesi.", tarih: "2026-11-06T02:00:12-08:00" },
+      { id: "k2f6FZZqZkM", baslik: "Mutfak Programı — Kiriş varsa davlumbaz bacası ne olur?", aciklama: "Kirişli mutfakta davlumbaz bacasının çözümü.", tarih: "2026-11-20T11:00:03-08:00" },
     ],
     sss: [
       ["Mutfak çizimi için hangi program gerekiyor?", "İki yol var: SketchUp gibi genel bir 3B programıyla her şeyi elle çizmek ya da mutfağa özel bir program kullanmak. Genel programda esneklik sonsuzdur ama kesim listesini ve delikleri siz üretirsiniz; mutfak programında modüller hazır gelir ve üretim dosyaları çizimden otomatik çıkar."],
@@ -250,9 +258,9 @@ ${gorsel("KkEEg0U5-GI", "Mutfak çizim programından çıkan kesim listesi ve CN
     excerpt:
       "Gardırop, TV ünitesi, banyo dolabı ve vestiyer: mobilyacı ve iç mimar gözüyle çizim. Hazır model kütüphanesi ile üretime bağlı program arasındaki fark.",
     videolar: [
-      { id: "8QJwZwDUCog", baslik: "Sürükle, Bırak, Dolabın Hazır", aciklama: "Çizim bilmeden gardırop tasarlamak.", tarih: "2026-11-01" },
-      { id: "YbQ_0geRGws", baslik: "Dolabı Tutamaçla Uzatmak", aciklama: "Mobilyanın ölçüsünü tutamaçtan çekerek değiştirmek.", tarih: "2026-11-01" },
-      { id: "hCp8l-BfkPc", baslik: "Müşteri Seçsin, Tek Tıkla Değişsin: Kapak Tasarımı", aciklama: "Kapak modelinin bütün mobilyaya tek adımda uygulanması.", tarih: "2026-11-01" },
+      { id: "8QJwZwDUCog", baslik: "Sürükle, Bırak, Dolabın Hazır", aciklama: "Çizim bilmeden gardırop tasarlamak.", tarih: "2026-10-21T10:22:19-07:00" },
+      { id: "YbQ_0geRGws", baslik: "Dolabı Tutamaçla Uzatmak", aciklama: "Mobilyanın ölçüsünü tutamaçtan çekerek değiştirmek.", tarih: "2026-11-05T07:30:12-08:00" },
+      { id: "hCp8l-BfkPc", baslik: "Müşteri Seçsin, Tek Tıkla Değişsin: Kapak Tasarımı", aciklama: "Kapak modelinin bütün mobilyaya tek adımda uygulanması.", tarih: "2026-11-11T05:00:06-08:00" },
     ],
     sss: [
       ["Mobilya çizim programı ile genel 3B programı arasındaki fark ne?", "Genel 3B programı şekil çizer; mobilya programı parça üretir. İkincisinde çizdiğiniz her panelin kesim ölçüsü, malzemesi, kenar bandı ve delikleri bellidir, dolayısıyla çizim doğrudan üretime gider."],
@@ -423,9 +431,9 @@ ${gorsel("AAvK9wtkt-0", "Mobilya çizim programında rafların eşit aralıkla d
     excerpt:
       "Yanlış delik, panelin tamamını çöpe atar. Menteşe, raf pimi ve minifiks deliklerini CNC'ye göndermeden önce 3B'de ve delik tablosunda kontrol etmenin yolu.",
     videolar: [
-      { id: "sb-MzPEZfRc", baslik: "Kesim listesi, donanım metrajı ve delik tablosu tek tıkla", aciklama: "Üretim çıktılarının tek projeden alınması.", tarih: "2026-11-01" },
-      { id: "FnSr2DvZs8c", baslik: "Menteşe, ray, kalkar, raf pimi: donanımı program sayar", aciklama: "Donanım metrajının çizimden hesaplanması.", tarih: "2026-11-01" },
-      { id: "_t9a0GVLtuQ", baslik: "Gövde Bağlantısı ve Atölye Standartları", aciklama: "Minifiks, kavela ve atölye standartlarının ayarlanması.", tarih: "2026-11-01" },
+      { id: "sb-MzPEZfRc", baslik: "Kesim listesi, donanım metrajı ve delik tablosu tek tıkla", aciklama: "Üretim çıktılarının tek projeden alınması.", tarih: "2026-11-16T08:00:24-08:00" },
+      { id: "FnSr2DvZs8c", baslik: "Menteşe, ray, kalkar, raf pimi: donanımı program sayar", aciklama: "Donanım metrajının çizimden hesaplanması.", tarih: "2026-11-10T08:00:15-08:00" },
+      { id: "_t9a0GVLtuQ", baslik: "Gövde Bağlantısı ve Atölye Standartları", aciklama: "Minifiks, kavela ve atölye standartlarının ayarlanması.", tarih: "2026-11-10T22:00:14-08:00" },
     ],
     sss: [
       ["Delik tablosu nedir, ne işe yarar?", "Her parçadaki her deliğin listesidir: parça adı, grup, delik türü, hangi yüzde olduğu, X ve Y konumu, çap ve derinlik. CNC operatörü ve el işlemi yapan usta aynı tablodan çalışır."],
