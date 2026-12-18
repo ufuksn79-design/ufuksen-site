@@ -1280,3 +1280,26 @@ body {
   color: var(--c-text);
   line-height: 1.6;
 }
+
+/* Edge Master sayfası: programın arayüzünden alınan ekran görüntüleri. */
+.prose .em-ekran img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+}
+.prose .em-dikey {
+  /* .prose bir grid; float yok sayılır, bu yüzden ortalanmış dar blok. */
+  justify-self: center;
+  width: 164px;
+  max-width: 60%;
+  text-align: center;
+}
+.prose .em-dikey img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+}
+

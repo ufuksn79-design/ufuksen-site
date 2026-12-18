@@ -17,6 +17,10 @@ Format, Keep a Changelog yaklaşımına yakındır. Tarihler `YYYY-MM-DD` biçim
 - WordPress migration güvenlik kuralları
 - Premium tasarım brief'i
 - Mobil, performans, SEO ve erişilebilirlik kriterleri
+- /edge-master ürün sayfası, TR/EN kullanım kılavuzu (PDF) ve programın kendi
+  arayüzünden alınmış 9 ekran görüntüsü (yatay menüler, dikey araç çubuğu,
+  hamur modu, render penceresi, dört pencere düzeni, yardım merkezi);
+  üretim: `scripts/content/edge-master-gorseller.mjs`
 
 ### Changed
 

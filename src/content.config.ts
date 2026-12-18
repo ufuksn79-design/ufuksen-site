@@ -82,7 +82,7 @@ const posts = defineCollection({
      * BlogPosting + FAQPage + VideoObject + BreadcrumbList tek @graph
      * olarak buradan gelir.
      */
-    jsonLd: z.record(z.any()).nullable().optional(),
+    jsonLd: z.record(z.string(), z.any()).nullable().optional(),
     author: z.object({
       legacyId: z.number().nullable(),
       name: z.string(),
@@ -103,7 +103,7 @@ const pages = defineCollection({
      * WebPage şemasını yazar. Hizmet sayfalarında Service + FAQPage +
      * BreadcrumbList + Person tek @graph olarak buradan geliyor.
      */
-    jsonLd: z.record(z.any()).nullable().optional(),
+    jsonLd: z.record(z.string(), z.any()).nullable().optional(),
   }),
 });
 

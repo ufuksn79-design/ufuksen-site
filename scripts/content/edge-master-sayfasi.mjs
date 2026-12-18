@@ -39,6 +39,20 @@ const gorsel = (ad, alt, altyazi, h = 579) => `
   <figcaption>${altyazi}</figcaption>
 </figure>`;
 
+/** Programın kendi arayüzünden alınmış ekran görüntüleri (1280x800 -> 960x600). */
+const ekran = (ad, alt, altyazi) => `
+<figure class="em-ekran">
+  <img src="/media/edge-master/${ad}-960.webp" srcset="/media/edge-master/${ad}-640.webp 640w, /media/edge-master/${ad}-960.webp 960w" sizes="(min-width: 860px) 800px, 100vw" alt="${alt}" width="960" height="600" loading="lazy" decoding="async" />
+  <figcaption>${altyazi}</figcaption>
+</figure>`;
+
+/** Dar (dikey araç çubuğu) kırpması — gerçek boyutunda. */
+const dikey = (ad, alt, altyazi) => `
+<figure class="em-dikey">
+  <img src="/media/edge-master/${ad}-164.webp" alt="${alt}" width="164" height="715" loading="lazy" decoding="async" />
+  <figcaption>${altyazi}</figcaption>
+</figure>`;
+
 /** Araç tabloları — OZELLIKLER.md'deki tabloların birebir karşılığı. */
 const tablo = (basliklar, satirlar) => `
 <table>
@@ -95,9 +109,13 @@ ${gorsel("kat-plani-render", "Edge Master ile çizilip programın içinde render
   <li><strong>Hamur (mercan):</strong> köşe, kenar ve yüz düzeyinde serbest biçimlendirme; 11 heykel fırçası, simetri, maske.</li>
 </ul>
 
+${ekran("em-arayuz", "Edge Master arayüzü: üstte yatay menü çubuğu, solda dikey mimari araç çubuğu, sağda hiyerarşi ve özellik paneli", "Programın genel arayüzü. Üstte yatay menüler (Dosya, Düzen, Görünüm, Ekle, Mimari, Model, Yardım) ve mod anahtarı; solda dikey araç çubuğu; sağda hiyerarşi ile özellik paneli; altta durum çubuğu ve ölçü kutusu. Sahne, programın kendi örnek kat planı.")}
+
 <h2>Mimari mod: akıllı nesneler</h2>
 
 <p>Duvar, kolon, döşeme ve çatı <strong>parametreli</strong> nesnelerdir. Ölçü değiştiğinde çekirdek bunları yeniden kurar: komşu duvarlar gönyeyle birleşir, döşeme ve çatı duvarları izler. Elle bir köşeyi oynatırsanız nesne düz modele döner — yani istediğiniz an parametrik yapının dışına çıkabilirsiniz.</p>
+
+${dikey("em-arac-cubugu", "Edge Master'ın dikey mimari araç çubuğu: seçim, plandan model ve yapı başlıkları altında araçlar", "Dikey araç çubuğu başlıklara ayrılır: Seçim, Plandan model, Yapı, Çizim, Dönüştür, Katı. Her satırda kısayol harfi yazılı.")}
 
 ${tablo(
   ["Araç", "Tuş", "Ne yapar"],
@@ -133,6 +151,8 @@ ${tablo(
     ["Boya / Ölç", "K / T", "14 renk paleti, damlalık; X/Y/Z bileşenli ölçü ekranda kalır ve panoya kopyalanır."],
   ],
 )}
+
+${ekran("em-mimari-menu", "Edge Master Mimari menüsü açık: duvar, kapı, pencere, kolon, döşeme, çatı modelleri ve metraj komutları", "Yatay menüdeki <strong>Mimari</strong> başlığı: duvar çiz, kapı, pencere, kolon, duvar kes, döşeme, üst döşeme, 19 tip çatı, köşelere kolon, metraj, oda etiketleri, cam balkon, merdiven, korkuluk, kiriş.")}
 
 <h2>Plandan model: PDF'ten binaya</h2>
 
@@ -198,6 +218,8 @@ ${tablo(
 
 <p>Fırça yarıçapı ekran pikseli olarak tutulur (<kbd>[</kbd> <kbd>]</kbd> ya da Ctrl+teker), gücü Shift+teker ile değişir; simetri X / Y / Z. Fırça ucu yumuşak, sert, düz, gürültü ya da çizgili olabilir. Ayrıca pürüzsüz böl (Catmull-Clark), düz böl, yeniden örgüle, delikleri doldur, köprü, kenar pahı ve <strong>değiştiriciler</strong> (ayna, böl, yumuşat, dizi, kalınlık, yeniden örgü) var — hepsi canlı, modeli bozmadan; "Ağa işle" ile kalıcı olur.</p>
 
+${ekran("em-hamur-modu", "Edge Master hamur modu: sol çubukta heykel fırçaları, arayüz mercan rengine dönmüş", "<kbd>Tab</kbd> ile Hamur moduna geçince vurgu rengi mercana döner ve sol dikey çubuk heykel fırçalarına dönüşür: Tut-Çek, Çiz, Şişir, Yumuşat, Düzle, Sıkıştır, Kırış, Maske, Köşe boyası. Üstteki seçim düğmeleri köşe / kenar / yüz / nesne seçimidir.")}
+
 ${gorsel("akiskan-cephe", "Edge Master'ın hamur modunda biçimlendirilmiş akışkan ahşap cephe kaplaması", "Mimari kütlenin üstüne hamur modunda biçimlendirilmiş akışkan cephe kaplaması. İki mod aynı sahnede.")}
 
 <h2>Render modelin yanında</h2>
@@ -210,7 +232,12 @@ ${gorsel("akiskan-cephe", "Edge Master'ın hamur modunda biçimlendirilmiş akı
   <li>Malzemeler adlarıyla gider — duvar sıvası, PVC doğrama, cam, ahşap kapı, metal kol, mermer denizlik, kiremit, saçak altı, beton döşeme ve kolon.</li>
   <li>Işık ruh hâlleri, tek tıkla güzelleştirme, malzeme sihirbazı, sunum çıktısı ve ekran kartı belleği yetmediğinde hafif kip.</li>
   <li>Pakette 10 gökyüzü ortamı (HDRI) hazır gelir; çıktı PNG ya da JPG.</li>
+  <li>Sağ kenardaki sekmeler işi bölümlere ayırır: <strong>Işık, Malzeme, Kütüphane, Kamera, Kalite, Renk, Detay, Karıştır</strong> ve Ayarlar.</li>
+  <li>Kalite kademeli: düşükte hızlı bakarsınız, "net olana kadar" bırakınca görüntü oturana dek hesaplamayı sürdürür; <strong>Akıllı Denetim</strong> ışık ve pozu kendi dengeler.</li>
+  <li>Hazır ayarlar (iç mekân, dış mekân gündüz, showroom, bulutlu sabah) tek tıkla sahneyi kurar.</li>
 </ul>
+
+${ekran("em-render-fun", "Edge Master'da render penceresi modelin sağ yanında açık, canlı önizleme ile", "Render penceresi modelin yanında: solda model, sağda canlı render. Sağ kenardaki sekmeler Işık, Malzeme, Kütüphane, Kamera, Kalite, Renk, Detay, Karıştır ve Ayarlar; altta Akıllı Denetim, ışık ruh hâlleri (gündüz, bulutlu, gün batımı, gece) ve kalite kademeleri.")}
 
 <h2>Ölçü kutusu: yazdığınız şey olur</h2>
 
@@ -240,6 +267,9 @@ ${gorsel("akiskan-cephe", "Edge Master'ın hamur modunda biçimlendirilmiş akı
   <li><strong>Yalnız seçili</strong> (<kbd>/</kbd>) izole eder; görünüm geçmişinde <kbd>Alt+Z</kbd> ile ileri geri gidilir.</li>
 </ul>
 
+${ekran("em-gorunum-menu", "Edge Master Görünüm menüsü: pencere düzenleri, altı görünüm modu, standart görünüşler ve kamera yer imleri", "<strong>Görünüm</strong> menüsü: tek / iki / dört pencere, altı görünüm modu (<kbd>Alt+1…6</kbd>), standart görünüşler ve kamera yer imleri.")}
+${ekran("em-dort-pencere", "Edge Master dört pencere düzeni: üst, ön, sağ ve perspektif görünüşler aynı anda", "Dört pencere düzeni (<kbd>Alt+W</kbd>): Üst, Ön, Sağ ve Perspektif aynı anda. Her pencerenin kendi görünüm modu ve kendi ızgarası var.")}
+
 <h2>Katı işlemleri, dizi ve hiyerarşi</h2>
 
 <ul>
@@ -250,6 +280,8 @@ ${gorsel("akiskan-cephe", "Edge Master'ın hamur modunda biçimlendirilmiş akı
   <li><strong>Kılavuz çizgileri:</strong> kenara paralel ya da iki noktadan geçen kılavuzlar; bütün araçlar kılavuza, kesişimine ve noktasına yakalanır.</li>
   <li><strong>Son işlemi ayarla</strong> paneli: yumuşat, böl, kaynakla, aynala değerleri sonradan kaydırılarak değişir — tek geçmiş adımı olarak.</li>
 </ul>
+
+${ekran("em-model-menu", "Edge Master Model menüsü: dizi, tornala, hamura çevir, pürüzsüz böl, aynalama, boya kovası ve kumaş simülasyonu", "<strong>Model</strong> menüsü: dizi, tornala, hamura çevir, pürüzsüz böl (Catmull-Clark), yumuşat, üç eksende aynalama, boya kovası, iskelet ve kumaş simülasyonu.")}
 
 ${gorsel("bina-on-gorunus", "Edge Master ile modellenmiş bodrum + zemin + 1 katlı bina tipi", "Bodrum, zemin ve normal kattan oluşan bir bina tipi; duvar, doğrama ve çatı akıllı nesnelerle kuruldu.")}
 
@@ -278,6 +310,8 @@ ${gorsel("bina-on-gorunus", "Edge Master ile modellenmiş bodrum + zemin + 1 kat
 <h2>Yardım merkezi</h2>
 
 <p>Program öğrenme yükünü azaltmak için <kbd>F1</kbd>'de bir yardım merkezi var: ne yapmak istediğinizi yazarsınız, araç ve komutlar çıkar. "Oraya git" menüyü açıp ilgili satırı yanıp sönerek gösterir (gerekirse modu değiştirir), "Çalıştır" ise işi doğrudan yapar. Ayrıca <kbd>Ctrl+K</kbd> komut paleti ve durum çubuğunda adım adım ipucu bulunur.</p>
+
+${ekran("em-yardim-merkezi", "Edge Master yardım merkezi: ne yapmak istediğini yaz, araç ve komutlar listelensin", "<kbd>F1</kbd> yardım merkezi: soldaki listeden konuyu seçersiniz, sağda adım adım anlatım çıkar; mavi bağlantı o komutun menüdeki yerini gösterir.")}
 
 <h2>Perde arkası: nasıl yazıldı?</h2>
 
