@@ -99,6 +99,8 @@ const GOVDE = `
 
 <p>Son yıllarda işimin en büyük kısmı burası. Başlangıçta satılacak ürünler değildi: kendi projelerimde elle yapmaktan bıktığım işler için yazdığım küçük araçlardı. Zemini tek tek kesmek, dolabın kesim listesini elle çıkarmak, pencereyi kutulardan çizmek — hepsi tekrar eden işlerdi.</p>
 
+<p>Son olarak kendi 3B çizim programımı yazdım: <a href="/edge-master">Edge Master</a> — mimari modellemeyle serbest biçim heykeli aynı pencerede birleştiriyor, kullanım kılavuzu da sayfasında.</p>
+
 <p>Bugün <strong>${tr(sketchupEklentisi)} SketchUp eklentisi</strong> var: mimari kabuktan iç mimariye, doğramadan cepheye ve peyzaja kadar. Beşi ücretsiz. Üstüne kendi render motorumu yazdım — <strong>Render Fun</strong> SketchUp'ın içinde çalışıyor, modeli dışa aktarmanız gerekmiyor ve ücretsiz.</p>
 
 <p>Eklentilerin tamamı: <a href="https://www.bestsketchupplugins.com/tr/" target="_blank" rel="noopener">bestsketchupplugins.com</a> — bu sitedeki tanıtım sayfaları ise <a href="/sketchup-en-iyi-pluginleri.html">SketchUp En İyi Pluginleri</a> başlığı altında.</p>
