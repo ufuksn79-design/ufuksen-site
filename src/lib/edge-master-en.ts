@@ -271,7 +271,7 @@ export const SSS: [string, string][] = [
   ],
   [
     "Does it need any other software?",
-    "No. It is a standalone desktop program; its own Rust core computes the geometry and the render window is built in. To take the model elsewhere there is OBJ, STL and GLB export.",
+    "No. It is a standalone desktop program; it computes the geometry itself and the render window is built in. To take the model elsewhere there is OBJ, STL and GLB export.",
   ],
   [
     "I have a floor plan PDF. Is that useful?",
@@ -339,14 +339,6 @@ export const u = {
   ozNav: "Feature sections",
   grupA: ["Architectural tools", "For building: structural elements, plan to model, roofs and quantities, interior modules."],
   grupB: ["Other main tools", "Modelling, sculpt, render, measurements, views, organisation, files and help."],
-  tekUst: "Under the hood",
-  tekBaslik: "Pure Rust core, fluid brushes",
-  teknoloji: [
-    ["Rust core", "Triangulation, push/pull, lathe, booleans, Catmull-Clark, sculpt brushes — geometry lives in one place."],
-    ["WebAssembly", "The core is wired straight to the interface; no IPC in between, so brush strokes stay fluid."],
-    ["three.js interface", "Viewports, tools and panels written in TypeScript."],
-    ["Tauri 2 shell", "A native desktop program; the Rust side there only handles files."],
-  ],
   fiyatUst: "Pricing",
   fiyatBaslik: "One program, every tool",
   fiyatAd: "Edge Master",
@@ -383,7 +375,7 @@ export const u = {
   cagriKil: "Download the manual",
   acikIsler: "Open items: per-brush dynamic topology and a code-signed installer. This page will be updated when they ship.",
   semaAciklama:
-    "3D modelling software that combines architectural modelling with vertex and face-level free-form editing in one window. Written with a Rust core, WebAssembly, three.js and Tauri 2.",
+    "3D modelling software that combines architectural modelling with vertex and face-level free-form editing in one window.",
   inLanguage: "en",
   rfUst: "Free render engine",
   rfBaslik: 'Render Fun is included in Edge Master <span class="t">for free</span>',

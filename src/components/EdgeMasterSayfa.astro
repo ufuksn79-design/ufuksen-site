@@ -312,15 +312,6 @@ const jsonLd = {
       </section>
     ))}
 
-    <!-- TEKNOLOJİ -->
-    <section class="em-blok">
-      <p class="em-ust">{u.tekUst}</p>
-      <h2 class="em-h2">{u.tekBaslik}</h2>
-      <div class="em-teknoloji">
-        {u.teknoloji.map(([b, s]: string[]) => <div><b>{b}</b><span>{s}</span></div>)}
-      </div>
-    </section>
-
     <!-- FİYAT -->
     <section class="em-blok" id="fiyat">
       <p class="em-ust">{u.fiyatUst}</p>
@@ -776,10 +767,6 @@ const jsonLd = {
   .em-araclar p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--c-text-muted); }
 
   /* ---------- teknoloji ---------- */
-  .em-teknoloji { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1.5rem; }
-  .em-teknoloji div { padding: 1.3rem; border-radius: 14px; border: 1px solid var(--c-line); background: #18191d; }
-  .em-teknoloji b { display: block; margin-bottom: 0.4rem; color: var(--t); }
-  .em-teknoloji span { color: var(--c-text-muted); font-size: 0.9rem; line-height: 1.5; }
 
   /* ---------- kılavuz ---------- */
   .em-kilavuz { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1.5rem; }

@@ -334,14 +334,6 @@ export const u = {
   ozNav: "Özellik bölümleri",
   grupA: ["Mimari araçlar", "Bina kurmak için: yapı elemanları, plandan model, çatı ve metraj, iç mimari modülleri."],
   grupB: ["Diğer ana araçlar", "Modelleme, hamur, render, ölçü, görünüm, düzen, dosya ve yardım."],
-  tekUst: "Perde arkası",
-  tekBaslik: "Saf Rust çekirdek, akıcı fırça",
-  teknoloji: [
-    ["Rust çekirdek", "Üçgenleme, it/çek, tornalama, boolean, Catmull-Clark, heykel fırçaları — geometri tek yerde."],
-    ["WebAssembly", "Çekirdek arayüze doğrudan bağlı; araya IPC girmediği için fırça vuruşu akıcı."],
-    ["three.js arayüz", "TypeScript ile yazılmış görünüm, araçlar ve paneller."],
-    ["Tauri 2 kabuk", "Yerel masaüstü programı; Rust tarafı orada yalnız dosya işlerini yapar."],
-  ],
   fiyatUst: "Fiyat",
   fiyatBaslik: "Tek program, bütün araçlar",
   fiyatAd: "Edge Master · Türkiye",
@@ -378,7 +370,7 @@ export const u = {
   cagriKil: "Kılavuzu indir",
   acikIsler: "Açık işler: fırça başına dinamik yoğunlaştırma ve kod imzalı kurucu. Bittiğinde bu sayfa güncellenecek.",
   semaAciklama:
-    "Mimari modelleme ile köşe ve yüz düzeyinde serbest biçimlendirmeyi tek pencerede birleştiren 3B çizim programı. Rust çekirdek, WebAssembly, three.js ve Tauri 2 ile yazıldı.",
+    "Mimari modelleme ile köşe ve yüz düzeyinde serbest biçimlendirmeyi tek pencerede birleştiren 3B çizim programı.",
   inLanguage: "tr-TR",
   rfUst: "Ücretsiz render motoru",
   rfBaslik: 'Render Fun, Edge Master\'a <span class="t">ücretsiz</span> eklendi',

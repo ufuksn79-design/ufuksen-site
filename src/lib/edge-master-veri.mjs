@@ -29,7 +29,7 @@ export const SSS = [
   ],
   [
     "Başka bir programa ihtiyaç duyuyor mu?",
-    "Hayır. Kendi başına çalışan bir masaüstü programı; geometriyi kendi Rust çekirdeği hesaplıyor, render penceresi de içinde. Modeli dışarı vermek isterseniz OBJ, STL ve GLB çıkışı var.",
+    "Hayır. Kendi başına çalışan bir masaüstü programı; geometriyi kendisi hesaplıyor, render penceresi de içinde. Modeli dışarı vermek isterseniz OBJ, STL ve GLB çıkışı var.",
   ],
   [
     "Elimde kat planı PDF'i var, işe yarar mı?",
@@ -42,10 +42,6 @@ export const SSS = [
   [
     "Render için ayrı program açmak gerekir mi?",
     "Gerekmiyor. Ücretsiz render motoru Render Fun, Edge Master'a ücretsiz olarak eklendi; render penceresi modelin yanında açılıyor; model değiştiğinde render kendiliğinden yenileniyor ve yalnız değişen nesneler yeniden hesaplanıyor. Kamera iki tarafta da aynı anda hareket ediyor.",
-  ],
-  [
-    "Program hangi teknolojiyle yazıldı?",
-    "Geometri çekirdeği saf Rust; arayüze WebAssembly ile bağlanıyor, arayüz TypeScript ve three.js, masaüstü kabuğu Tauri 2. Geometri tek yerde yaşadığı için arayüz ile hesap birbirine karışmıyor.",
   ],
   [
     "Edge Master'ın fiyatı nedir?",

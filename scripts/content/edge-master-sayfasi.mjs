@@ -285,12 +285,6 @@ ${gorsel("bina-on-gorunus", "Edge Master ile modellenmiş bodrum + zemin + 1 kat
 
 ${ekran("em-yardim-merkezi", "Edge Master yardım merkezi: ne yapmak istediğini yaz, araç ve komutlar listelensin", "<kbd>F1</kbd> yardım merkezi: soldaki listeden konuyu seçersiniz, sağda adım adım anlatım çıkar; mavi bağlantı o komutun menüdeki yerini gösterir.")}
 
-<h2>Perde arkası: nasıl yazıldı?</h2>
-
-<p>Geometri tek yerde, <strong>saf Rust çekirdekte</strong> yaşıyor: üçgenleme, it/çek, tornalama, boolean, Catmull-Clark bölme, heykel fırçaları. Çekirdek WebAssembly ile arayüze bağlanıyor — araya IPC girmiyor, bu yüzden fırça vuruşu akıcı. Arayüz TypeScript ve three.js; masaüstü kabuğu Tauri 2, Rust tarafı orada yalnız dosya işlerini yapıyor.</p>
-
-<p>Bu ayrım pratikte şuna yarıyor: aynı çekirdek hem masaüstünde hem tarayıcıda aynı sonucu veriyor ve geometriyle ilgili her değişiklik önce Rust testlerinden geçiyor.</p>
-
 <h2>Sırada ne var?</h2>
 
 <p>Programın belgelerinde açık duran işler: fırça başına dinamik yoğunlaştırma (şu an "Hamura çevir" ile toptan sıklaştırılıyor) ve kod imzalı kurucu. Bunlar bitmediği için "var" diye yazmıyorum; bittiğinde bu sayfa güncellenecek.</p>
@@ -322,7 +316,7 @@ const jsonLd = {
       operatingSystem: "Windows",
       softwareVersion: SURUM,
       description:
-        "Mimari modelleme ile köşe ve yüz düzeyinde serbest biçimlendirmeyi tek pencerede birleştiren 3B çizim programı. Rust çekirdek, WebAssembly, three.js ve Tauri 2 ile yazıldı.",
+        "Mimari modelleme ile köşe ve yüz düzeyinde serbest biçimlendirmeyi tek pencerede birleştiren 3B çizim programı.",
       author: { "@type": "Person", name: "Ufuk Şen", url: "https://www.ufuksen.com/ufuk-sen-kimdir" },
       url: TAM_URL,
       inLanguage: "tr-TR",
