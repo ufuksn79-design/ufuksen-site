@@ -1,6 +1,10 @@
 /**
  * /edge-master — Edge Master ürün sayfası (18 Aralık 2026).
  *
+ * 20 Aralık 2026: GÖRÜNEN sayfa artık src/pages/edge-master.astro (modern tanıtım
+ * düzeni). Bu betiğin ürettiği JSON yalnız site araması ve şema verisi için duruyor;
+ * rota [...slug].astro içindeki OZEL_SAYFALAR ile buradan üretilmez.
+ *
  * Kullanıcı: "Edge Master çizim ürünü bana ait olduğu için buna özel bir
  * sayfa aç ve tüm özelliklerini kendi konusunda alarak orada anlat."
  *
@@ -25,12 +29,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { SURUM, SURUM_TARIHI, SSS } from "../../src/lib/edge-master-veri.mjs";
 
 const KOK = process.cwd();
 const SLUG = "edge-master";
 const URL_YOL = `/${SLUG}`;
-const SURUM = "0.22.0";
-const SURUM_TARIHI = "18 Aralık 2026";
 
 /** Sayfadaki görseller — programın kendi örnek dosyalarının render çıktıları. */
 const gorsel = (ad, alt, altyazi, h = 579) => `
@@ -61,37 +64,6 @@ const tablo = (basliklar, satirlar) => `
 ${satirlar.map((s) => `    <tr>${s.map((h) => `<td>${h}</td>`).join("")}</tr>`).join("\n")}
   </tbody>
 </table>`;
-
-const SSS = [
-  [
-    "Edge Master tam olarak ne yapıyor?",
-    "İki işi bir arada yapıyor: plan çizer gibi kolay mimari modelleme (duvar, kapı, pencere, kolon, döşeme, çatı) ve köşe/yüz düzeyinde ince düzenleme — bir küpü hamur gibi yoğurabildiğiniz heykel fırçaları. İkisi arasında Tab ile geçiyorsunuz.",
-  ],
-  [
-    "Başka bir programa ihtiyaç duyuyor mu?",
-    "Hayır. Kendi başına çalışan bir masaüstü programı; geometriyi kendi Rust çekirdeği hesaplıyor, render penceresi de içinde. Modeli dışarı vermek isterseniz OBJ, STL ve GLB çıkışı var.",
-  ],
-  [
-    "Elimde kat planı PDF'i var, işe yarar mı?",
-    "Evet, en çok vakit kazandıran bölüm burası. PDF'i altlık olarak alıyor (vektör çizgileri ve yazıları okuyarak), bilinen bir ölçüyü iki tıkla verip ölçeği kuruyorsunuz, duvarları altlığın üstünden çiziyorsunuz. Plandaki \"P 140/180\" gibi doğrama yazılarına tıklayınca pencere ve kapılar kendiliğinden yerine konuyor.",
-  ],
-  [
-    "Ölçüleri nasıl giriyorum?",
-    "Hiçbir yere tıklamadan yazarak. <code>1200</code>, <code>1,2m</code>, <code>45cm</code>, <code>5'6\"</code>, <code>2400/3+50</code>, <code>3000;4000</code>, <code>48s</code> hepsi geçerli. İşlem bittikten sonra bile yeni ölçü yazarsanız son işlem o değerle yeniden yapılıyor.",
-  ],
-  [
-    "Render için ayrı program açmak gerekir mi?",
-    "Gerekmiyor. Render penceresi modelin yanında açılıyor; model değiştiğinde render kendiliğinden yenileniyor ve yalnız değişen nesneler yeniden hesaplanıyor. Kamera iki tarafta da aynı anda hareket ediyor.",
-  ],
-  [
-    "Program hangi teknolojiyle yazıldı?",
-    "Geometri çekirdeği saf Rust; tarayıcı tarafına WebAssembly ile bağlanıyor, arayüz TypeScript ve three.js, masaüstü kabuğu Tauri 2. Geometri tek yerde yaşadığı için arayüz ile hesap birbirine karışmıyor.",
-  ],
-  [
-    "Satın alınabiliyor mu?",
-    "Şu an hayır. Edge Master geliştirme aşamasında; sürüm 0.22.0 ile kendi bilgisayarımda kurulu ve gerçek projelerde deneniyor. Dağıtım kararı verildiğinde bu sayfada duyurulacak.",
-  ],
-];
 
 const GOVDE = `
 <p><strong>Edge Master</strong>, kendi geliştirdiğim bir 3B çizim ve modelleme programı. Tek cümleyle: <em>plan çizer gibi kolay mimari modelleme ile köşe ve yüz düzeyinde ince heykel çalışmasını aynı pencerede birleştiriyor.</em> Bir binayı duvar duvar kurabiliyor, sonra aynı sahnede bir yüzeyi hamur gibi yoğurabiliyorsunuz.</p>
@@ -321,7 +293,7 @@ ${ekran("em-yardim-merkezi", "Edge Master yardım merkezi: ne yapmak istediğini
 
 <h2>Sırada ne var?</h2>
 
-<p>Program geliştirme aşamasında ve açık işleri belgelerinde yazılı: gruplar ve katmanların derinleştirilmesi, malzeme dokuları (şu an düz renk), bıçak aracı ve kenar pahlama, fırça başına dinamik yoğunlaştırma, kod imzalı kurucu. Bunlar bitmediği için "var" diye yazmıyorum; bittiğinde bu sayfa güncellenecek.</p>
+<p>Programın belgelerinde açık duran işler: fırça başına dinamik yoğunlaştırma (şu an "Hamura çevir" ile toptan sıklaştırılıyor) ve kod imzalı kurucu. Bunlar bitmediği için "var" diye yazmıyorum; bittiğinde bu sayfa güncellenecek.</p>
 
 <h2>Sık sorulan sorular</h2>
 
@@ -385,7 +357,7 @@ const kayit = {
     "Mimari modelleme ile köşe ve yüz düzeyinde serbest biçimlendirmeyi tek pencerede birleştiren, kendi geliştirdiğim 3B çizim programı.",
   contentHtml: GOVDE.trim(),
   publishedAt: "2026-12-18 10:00:00",
-  modifiedAt: "2026-12-18 10:00:00",
+  modifiedAt: "2026-12-20 20:00:00",
   status: "publish",
   featuredImage: {
     legacyUrl: "/media/edge-master/kat-plani-render-960.webp",

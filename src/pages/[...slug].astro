@@ -64,8 +64,11 @@ export async function getStaticPaths() {
    * `ne-demisler`: WordPress'ten BOŞ gövdeyle geldi, çünkü yorumlar sayfa
    * gövdesinde değil WordPress yorumu olarak duruyordu. Yorumlar arşivden
    * kurtarıldı ve sayfa `src/pages/ne-demisler.astro` olarak yeniden yazıldı.
+   *
+   * `edge-master`: ücretli yazılımın modern tanıtım sayfası (20 Aralık 2026),
+   * `src/pages/edge-master.astro`. JSON kaydı arama ve şema için duruyor.
    */
-  const OZEL_SAYFALAR = new Set(["ne-demisler"]);
+  const OZEL_SAYFALAR = new Set(["ne-demisler", "edge-master"]);
 
   const pageRoutes = pages
     .filter((page) => !OZEL_SAYFALAR.has(page.data.slug))

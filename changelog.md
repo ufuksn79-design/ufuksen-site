@@ -5,6 +5,7 @@ Format, Keep a Changelog yaklaşımına yakındır. Tarihler `YYYY-MM-DD` biçim
 ## [Unreleased]
 
 ### Added
+- /edge-master modern tanıtım sayfası (20 Aralık 2026): ayrı Astro sayfası `src/pages/edge-master.astro` (renderfun.com / dolapsihirbazi.com düzeni), "Mimar için ne kadar kolay?" 12 kancalı bölüm, son örnekler galerisi + akşam/gece karşılaştırma, özellikler önce mimari araçlar (A) sonra diğer ana araçlar (B). Ortak veri `src/lib/edge-master-veri.mjs`; görseller `scripts/content/edge-master-ornekler.mjs`. Sürüm 0.22.1, ücretli olacağı yazıldı, fiyat yok.
 
 - Proje kapsamı ve hedef kitlesi
 - Faz bazlı geliştirme planı
