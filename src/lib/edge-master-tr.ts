@@ -303,7 +303,8 @@ export const u = {
   btnOzellik: "Özellikleri keşfet",
   btnFiyat: "Fiyat",
   meta: `v${SURUM} · ${SURUM_TARIHI} · Windows · Rust çekirdek`,
-  rozet: `Türkiye fiyatı: ${FIYAT_TR} · KDV dahil`,
+  rozet: `Türkiye fiyatı: Yıllık ${FIYAT_TR} · KDV dahil`,
+  fiyatSure: "/ yıl",
   rozet2: "Ücretsiz render motoru dahil",
   heroAlt:
     "Edge Master'da açık üç katlı ev projesi: cam korkuluklu balkonlar, giriş merdiveni, solda mimari araç çubuğu, sağda hiyerarşi paneli",

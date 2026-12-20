@@ -308,7 +308,8 @@ export const u = {
   btnOzellik: "Explore features",
   btnFiyat: "Pricing",
   meta: `v${SURUM} · ${SURUM_TARIHI_EN} · Windows · Rust core`,
-  rozet: `Price: ${FIYAT_EN} · 1-year licence`,
+  rozet: `Price: ${FIYAT_EN} per year`,
+  fiyatSure: "/ year",
   rozet2: "Free render engine included",
   heroAlt:
     "A three-storey house project open in Edge Master: glass-railed balconies, entrance stairs, architecture toolbar on the left, hierarchy panel on the right",
