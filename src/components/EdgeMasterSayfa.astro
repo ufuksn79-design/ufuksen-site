@@ -14,6 +14,7 @@
 import Base from "../layouts/Base.astro";
 import type { Bolum } from "../lib/edge-master-tr";
 import contact from "../content/contact.json";
+import { DEMO_URL } from "../lib/edge-master-veri.mjs";
 
 interface Props {
   d: {
@@ -116,6 +117,11 @@ const jsonLd = {
         <p class="em-ust">{u.ustHero}</p>
         <h1><span class="em-marka">Edge Master</span><Fragment set:html={u.h1} /></h1>
         <p class="em-hero__giris">{u.heroGiris}</p>
+        {/* Demo indirme en üstte (kullanıcı, 20 Ara 2026) */}
+        <div class="em-indir">
+          <a class="em-btn em-btn--indir" href={DEMO_URL} download><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>{u.demoBtn}</a>
+          <p class="em-not">{u.demoNot}</p>
+        </div>
         <div class="em-dugmeler">
           <a class="em-btn em-btn--ana" href="#ozellikler">{u.btnOzellik}</a>
           <a class="em-btn" href="#fiyat">{u.btnFiyat}</a>
@@ -456,6 +462,11 @@ const jsonLd = {
   .em-btn--wa svg { width: 1.2em; height: 1.2em; flex: none; }
   .em-fiyat__form { display: block; margin-top: 0.75rem; font-size: 0.88rem; color: var(--c-text-muted); }
   .em-fiyat__form:hover { color: var(--t); }
+  .em-indir { margin: 0 0 1rem; }
+  .em-indir .em-not { margin: 0.5rem 0 0; }
+  .em-btn--indir { background: #ffd400; border-color: transparent; color: #111; font-weight: 700; font-size: 1.05rem; padding: 1rem 1.6rem; box-shadow: 0 10px 30px rgba(255, 212, 0, 0.18); }
+  .em-btn--indir:hover { background: #ffe14d; border-color: transparent; color: #111; }
+  .em-btn--indir svg { width: 1.2em; height: 1.2em; }
   .em-btn--ana:hover { background: linear-gradient(135deg, #22c9b2, var(--t)); color: #06120f; }
 
   /* ---------- giriş ---------- */

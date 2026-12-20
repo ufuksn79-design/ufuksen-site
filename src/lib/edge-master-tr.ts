@@ -324,6 +324,8 @@ export const u = {
   fiyat: FIYAT_TR,
   waBtn: "WhatsApp ile satın al",
   waMesaj: "Merhaba, Edge Master satın almak istiyorum.",
+  demoBtn: "Ücretsiz deneme sürümünü indir",
+  demoNot: "Windows · 42 MB · anahtarsız 20 gün ücretsiz · ilk açılışta internet gerekir",
   fiyatAlt: "KDV dahil · 1 yıllık lisans",
   kdvDahil: true,
   fiyatSayi: FIYAT_TR_SAYI,

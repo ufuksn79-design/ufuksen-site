@@ -12,7 +12,7 @@
 import { SURUM, FIYAT_EN, FIYAT_EN_SAYI } from "./edge-master-veri.mjs";
 import type { Bolum } from "./edge-master-tr";
 
-const SURUM_TARIHI_EN = "18 December 2026";
+const SURUM_TARIHI_EN = "20 December 2026";
 
 export const sayilar = [
   ["19", "roof types"],
@@ -336,6 +336,8 @@ export const u = {
   fiyat: FIYAT_EN,
   waBtn: "Buy via WhatsApp",
   waMesaj: "Hello, I would like to buy Edge Master.",
+  demoBtn: "Download free trial",
+  demoNot: "Windows · 42 MB · 20 days free, no key needed · internet required on first launch",
   fiyatAlt: "1-year licence",
   kdvDahil: false,
   fiyatSayi: FIYAT_EN_SAYI,

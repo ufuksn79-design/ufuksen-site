@@ -9,8 +9,10 @@
  * Kaynak: claudes/edge-master/docs (PROJE, OZELLIKLER, CHANGELOG).
  * Fiyat: kullanıcı, 20 Aralık 2026 — "Edge Master ücretli bir program : 10.000Tl Türkiye ücreti".
  */
-export const SURUM = "0.22.1";
-export const SURUM_TARIHI = "18 Aralık 2026";
+export const SURUM = "0.23.0";
+export const SURUM_TARIHI = "20 Aralık 2026";
+/** 20 günlük deneme kurulumu (GitHub release, 42 MB; Cloudflare 25 MB dosya sınırı yüzünden sitede değil). */
+export const DEMO_URL = "https://github.com/ufuksn79-design/ufuksen-site/releases/download/edge-master-0.23.0/EdgeMaster-0.23.0-Demo-Setup.exe";
 
 /** Türkiye fiyatı (kullanıcı, 20 Aralık 2026): KDV dahil, lisans 1 yıllık. */
 export const FIYAT_TR = "10.000 TL";
