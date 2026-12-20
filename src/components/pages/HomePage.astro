@@ -131,7 +131,7 @@ const counters = [
             <img
               src={AVATAR_SRC}
               srcset="/media/marka/ufuksen-studyo-256.webp 256w, /media/marka/ufuksen-studyo-512.webp 512w, /media/marka/ufuksen-studyo-880.webp 880w"
-              sizes="(min-width: 1024px) min(31vw, 460px), 128px"
+              sizes="(min-width: 1024px) min(15.5vw, 230px), 128px"
               alt="Ufuk Şen"
               width="880"
               height="880"
@@ -150,7 +150,19 @@ const counters = [
         {dil === "tr" && <span class="profile__h1alt">SketchUp Özel Ders ve 3D Görselleştirme Eğitimleri</span>}
       </h1>
       <p class="profile__role">{t.rol}</p>
-      <SocialLinks variant="row" />
+      {/* Sosyal simgelerin iki yanında kendi ürünleri (kullanıcı, 20 Ara 2026):
+          solda Edge Master sayfası, sağda renderfun.com. */}
+      <div class="profile__links">
+        <a class="profile__urun profile__urun--em" href={dil === "tr" ? "/edge-master" : "/en/edge-master"}>
+          <strong>Edge Master</strong>
+          <small>{dil === "tr" ? "3D çizim programı" : "3D modelling software"}</small>
+        </a>
+        <SocialLinks variant="row" />
+        <a class="profile__urun profile__urun--rf" href={dil === "tr" ? "https://renderfun.com/" : "https://renderfun.com/en/"} target="_blank" rel="noopener">
+          <strong>Render Fun</strong>
+          <small>{dil === "tr" ? "ücretsiz render motoru" : "free render engine"}</small>
+        </a>
+      </div>
     </div>
     <div class="profile__cta">
       {dil === "tr" && <a href="/sketchup-ozel-ders">SketchUp Özel Ders</a>}
