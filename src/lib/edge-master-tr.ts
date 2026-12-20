@@ -6,6 +6,29 @@
 import { SURUM, SURUM_TARIHI, SSS, FIYAT_TR, FIYAT_TR_SAYI } from "./edge-master-veri.mjs";
 export { SSS };
 
+/**
+ * Programın can alıcı kısmı (kullanıcı, 20 Ara 2026: "duvarları, kapıları,
+ * pencereleri, çatıları ve merdivenleri otomatik oluştur ... en başa").
+ * Her satır edge-master/docs/OZELLIKLER.md + CHANGELOG'daki gerçek davranış:
+ * duvarı kullanıcı çizer, köşe / T birleşimi otomatik; kapı-pencere sığmazsa
+ * kayar ve daralır; plandaki etiketlerden tek adımda doğrama; çatıda saçak ve
+ * eğim açıklıktan; merdivende rıht kat yüksekliğinden, 2r+b≈63, döşeme boşluğu.
+ */
+export const otomatik = {
+  ust: "Otomatik mimari",
+  baslik: 'Duvarları, kapıları, pencereleri, çatıları ve merdivenleri <span class="t">program kurar</span>.',
+  giris: "Siz ölçüyü verin, gerisini Edge Master halletsin. Her parça mimari kurallarla kendiliğinden oluşur: köşeleri tek tek birleştirmek, açıklık kesmek ya da merdiven hesabı yapmak yok.",
+  kartlar: [
+    { ad: "Duvar", baslik: "Çizin, köşeler kendiliğinden birleşsin", metin: "Duvarları zincir hâlinde çizin, kalınlık ve yüksekliği bir kez yazın. Köşeler gönye, T birleşimleri otomatik; kavisli duvar tek tuşla." },
+    { ad: "Kapı", baslik: "Duvara tıklayın, kapı kasasıyla gelsin", metin: "Tek, çift ya da sürgü kanat; kasa, pervaz ve kol hazır. Yer yetmiyorsa program kapıyı en yakın boş yere kaydırır ve sığan genişliğe indirir." },
+    { ad: "Pencere", baslik: "Plandaki yazıdan pencere", metin: "Duvara tek tık ya da PDF plandaki P 140/180 yazısına tık. “Plandaki bütün doğramalar” planın bütün kapı ve pencerelerini tek adımda yerine koyar." },
+    { ad: "Çatı", baslik: "19 çatı tipi, saçak ve eğim hesaplı", metin: "Kırma, beşik, mansart, kelebek, teras… Tipi seçin; saçağı ve eğimi binanın açıklığına göre program ayarlar." },
+    { ad: "Merdiven", baslik: "Kendi hesabını yapan merdiven", metin: "Başlangıca tıklayın, yönü çekin. Rıht sayısı kat yüksekliğinden, basamak rahat merdiven kuralından (2r + b ≈ 63 cm) gelir; üst döşemedeki boşluğu kendisi açar." },
+  ],
+  alt: "Kat bitti mi? “Katı üste kopyala” duvar, kolon, döşeme, merdiven ve doğramaları bir üst kata taşır, merdiven boşluğunu da açar.",
+  btn: "Ücretsiz deneyin",
+};
+
 export const sayilar = [
   ["19", "çatı modeli"],
   ["11", "heykel fırçası"],
@@ -276,7 +299,7 @@ export const u = {
   ustHero: "Mimarlar ve iç mimarlar için 3B çizim programı",
   h1: 'Plan çizer gibi <span class="t">bina kurun</span>, hamur gibi <span class="c">yoğurun</span>.',
   heroGiris:
-    "Duvar, kapı, pencere, çatı ve metrajla çalışan akıllı mimari modelleme; köşe ve yüz düzeyinde heykel fırçaları; PDF plandan model ve modelin yanında canlı render. Hepsi tek pencerede, Türkçe arayüzle.",
+    "Duvarı çizin; kapıyı, pencereyi, çatıyı ve merdiveni program kursun. Metrajıyla akıllı mimari modelleme; köşe ve yüz düzeyinde heykel fırçaları; PDF plandan model ve modelin yanında canlı render. Hepsi tek pencerede, Türkçe arayüzle.",
   btnOzellik: "Özellikleri keşfet",
   btnFiyat: "Fiyat",
   meta: `v${SURUM} · ${SURUM_TARIHI} · Windows · Rust çekirdek`,

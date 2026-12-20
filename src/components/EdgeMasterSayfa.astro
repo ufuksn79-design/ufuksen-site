@@ -19,6 +19,7 @@ import { DEMO_URL } from "../lib/edge-master-veri.mjs";
 interface Props {
   d: {
     u: Record<string, any>;
+    otomatik: { ust: string; baslik: string; giris: string; kartlar: { ad: string; baslik: string; metin: string }[]; alt: string; btn: string };
     sayilar: string[][];
     kolaylar: [string, string, string][];
     galeri: { ad: string; w: number; h: number; b: string; a: string; genis?: boolean }[];
@@ -28,7 +29,7 @@ interface Props {
   };
 }
 const { d } = Astro.props;
-const { u, sayilar, kolaylar, galeri, mimari, anaAraclar, SSS } = d;
+const { u, otomatik, sayilar, kolaylar, galeri, mimari, anaAraclar, SSS } = d;
 
 const M = "/media/edge-master";
 const PDF_TR = `${M}/edge-master-kullanim-kilavuzu-tr.pdf`;
@@ -36,6 +37,14 @@ const PDF_EN = `${M}/edge-master-kullanim-kilavuzu-en.pdf`;
 const LISTE = "PLIOTTfRTLiTc";
 const WA_NUM = (contact.whatsappNumara ?? "905303229301").replace(/\D/g, "");
 const WA_URL = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(u.waMesaj)}`;
+/* Otomatik mimari kartlarının çizgi simgeleri: duvar, kapı, pencere, çatı, merdiven */
+const OTO_IKON = [
+  '<path d="M3 6h18M3 12h18M3 18h18M8 6v6M16 6v6M12 12v6M5 18v0"/>',
+  '<path d="M6 21V3h12v18M3 21h18M14 12h1"/>',
+  '<path d="M4 4h16v16H4zM12 4v16M4 12h16"/>',
+  '<path d="M2 12 12 4l10 8M5 10v10h14V10"/>',
+  '<path d="M3 21h4v-4h4v-4h4V9h4V5h2"/>',
+];
 const LISTE_URL = `https://www.youtube.com/playlist?list=${LISTE}`;
 const ILK_DERS = "Cr0htVnAEAo";
 
@@ -145,6 +154,29 @@ const jsonLd = {
         />
         <figcaption>{u.heroNot}</figcaption>
       </figure>
+    </section>
+
+    <!-- OTOMATİK MİMARİ: programın can alıcı kısmı, girişin hemen altında -->
+    <section class="em-oto" id="otomatik">
+      <p class="em-ust">{otomatik.ust}</p>
+      <h2 class="em-oto__baslik"><Fragment set:html={otomatik.baslik} /></h2>
+      <p class="em-oto__giris">{otomatik.giris}</p>
+      <ol class="em-oto__kartlar">
+        {otomatik.kartlar.map((k: { ad: string; baslik: string; metin: string }, i: number) => (
+          <li class="em-oto__kart">
+            <span class="em-oto__ikon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><Fragment set:html={OTO_IKON[i]} /></svg>
+            </span>
+            <p class="em-oto__ad">{k.ad}</p>
+            <h3>{k.baslik}</h3>
+            <p>{k.metin}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="em-oto__alt">
+        <p>{otomatik.alt}</p>
+        <a class="em-btn em-btn--indir" href={DEMO_URL} download>{otomatik.btn}</a>
+      </div>
     </section>
 
     <!-- SAYILAR -->
@@ -462,6 +494,42 @@ const jsonLd = {
   .em-btn--wa svg { width: 1.2em; height: 1.2em; flex: none; }
   .em-fiyat__form { display: block; margin-top: 0.75rem; font-size: 0.88rem; color: var(--c-text-muted); }
   .em-fiyat__form:hover { color: var(--t); }
+  /* Otomatik mimari bandı */
+  .em-oto {
+    padding: clamp(3rem, 2rem + 3vw, 5.5rem) var(--pad);
+    border-top: 1px solid var(--c-line);
+    background:
+      radial-gradient(70% 60% at 15% 0%, rgba(25, 181, 160, 0.16), transparent 65%),
+      radial-gradient(50% 50% at 100% 100%, rgba(255, 212, 0, 0.07), transparent 70%);
+  }
+  .em-oto__baslik { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.1rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0.4rem 0 1rem; max-width: 22ch; }
+  .em-oto__baslik :global(.t) { color: var(--t); }
+  .em-oto__giris { color: var(--c-text-muted); font-size: 1.08rem; max-width: 62ch; margin: 0 0 2rem; }
+  .em-oto__kartlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; counter-reset: oto; }
+  @media (min-width: 640px) {
+    .em-oto__kartlar { grid-template-columns: repeat(2, 1fr); }
+    .em-oto__kart:last-child { grid-column: 1 / -1; }
+  }
+  /* Geniş ekranda 3 + 2 */
+  @media (min-width: 1000px) {
+    .em-oto__kartlar { grid-template-columns: repeat(6, 1fr); }
+    .em-oto__kart { grid-column: span 2; }
+    .em-oto__kart:nth-child(n + 4) { grid-column: span 3; }
+  }
+  .em-oto__kart {
+    position: relative; padding: 1.4rem 1.25rem 1.3rem; border-radius: 16px;
+    border: 1px solid var(--c-line); background: rgba(255, 255, 255, 0.025);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .em-oto__kart:hover { border-color: var(--t); transform: translateY(-3px); }
+  .em-oto__kart::after { counter-increment: oto; content: "0" counter(oto); position: absolute; top: 1rem; right: 1.1rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--c-text-muted); }
+  .em-oto__ikon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--t-wash); color: var(--t); margin-bottom: 0.9rem; }
+  .em-oto__ikon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .em-oto__ad { margin: 0; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t); }
+  .em-oto__kart h3 { margin: 0.3rem 0 0.5rem; font-size: 1.08rem; line-height: 1.25; }
+  .em-oto__kart p:last-child { margin: 0; color: var(--c-text-muted); font-size: 0.92rem; line-height: 1.55; }
+  .em-oto__alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px dashed var(--c-line); }
+  .em-oto__alt p { margin: 0; max-width: 60ch; color: var(--c-text); }
   .em-indir { margin: 0 0 1rem; }
   .em-indir .em-not { margin: 0.5rem 0 0; }
   .em-btn--indir { background: #ffd400; border-color: transparent; color: #111; font-weight: 700; font-size: 1.05rem; padding: 1rem 1.6rem; box-shadow: 0 10px 30px rgba(255, 212, 0, 0.18); }

@@ -14,6 +14,22 @@ import type { Bolum } from "./edge-master-tr";
 
 const SURUM_TARIHI_EN = "20 December 2026";
 
+/** Core selling point (user, 20 Dec 2026). Facts from edge-master/docs/OZELLIKLER.md + CHANGELOG. */
+export const otomatik = {
+  ust: "Automatic architecture",
+  baslik: 'Walls, doors, windows, roofs and stairs — <span class="t">the program builds them</span>.',
+  giris: "You give the dimensions, Edge Master does the rest. Every part follows architectural rules on its own: no joining corners one by one, no cutting openings, no stair maths.",
+  kartlar: [
+    { ad: "Walls", baslik: "Draw them, corners join themselves", metin: "Draw walls as a chain and type thickness and height once. Corners are mitred and T-junctions are automatic; curved walls with one key." },
+    { ad: "Doors", baslik: "Click a wall, the door arrives with its frame", metin: "Single, double or sliding leaf; frame, architrave and handle included. If there is not enough room, the door slides to the nearest free spot and shrinks to the width that fits." },
+    { ad: "Windows", baslik: "Windows from the labels on your plan", metin: "One click on a wall, or click the P 140/180 label on a PDF plan. “All openings on the plan” places every door and window of the plan in one step." },
+    { ad: "Roofs", baslik: "19 roof types, eaves and pitch worked out", metin: "Hip, gable, mansard, butterfly, flat… Pick a type; the program sets the eaves and pitch from the building's span." },
+    { ad: "Stairs", baslik: "Stairs that do their own maths", metin: "Click the start and drag the direction. The riser count comes from the floor height and the tread from the comfortable-stair rule (2r + t ≈ 63 cm); the stair cuts its own opening in the slab above." },
+  ],
+  alt: "Floor finished? “Copy floor up” moves walls, columns, slabs, stairs and openings one storey up and opens the stairwell too.",
+  btn: "Try it free",
+};
+
 export const sayilar = [
   ["19", "roof types"],
   ["11", "sculpt brushes"],
@@ -288,7 +304,7 @@ export const u = {
   ustHero: "3D modelling software for architects and interior designers",
   h1: 'Build like you <span class="t">draw a plan</span>, shape like <span class="c">dough</span>.',
   heroGiris:
-    "Smart architectural modelling with walls, doors, windows, roofs and quantities; vertex and face-level sculpt brushes; PDF plan to model and a live render right next to the model. All in one window. (Interface currently in Turkish — the English manual maps every button.)",
+    "Draw the walls; the program builds the doors, windows, roofs and stairs. Smart architectural modelling with quantities; vertex and face-level sculpt brushes; PDF plan to model and a live render right next to the model. All in one window. (Interface currently in Turkish — the English manual maps every button.)",
   btnOzellik: "Explore features",
   btnFiyat: "Pricing",
   meta: `v${SURUM} · ${SURUM_TARIHI_EN} · Windows · Rust core`,
