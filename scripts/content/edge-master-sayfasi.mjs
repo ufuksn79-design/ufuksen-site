@@ -29,7 +29,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { SURUM, SURUM_TARIHI, SSS } from "../../src/lib/edge-master-veri.mjs";
+import { SURUM, SURUM_TARIHI, SSS, FIYAT_TR_SAYI } from "../../src/lib/edge-master-veri.mjs";
 
 const KOK = process.cwd();
 const SLUG = "edge-master";
@@ -309,7 +309,7 @@ const TAM_URL = `https://www.ufuksen.com${URL_YOL}`;
 
 /**
  * Şema: SoftwareApplication + FAQPage + BreadcrumbList.
- * offers / aggregateRating YOK — ürün satışta değil, değerlendirme verisi yok.
+ * offers: Türkiye fiyatı (kullanıcı, 20 Aralık 2026). aggregateRating YOK — değerlendirme verisi yok.
  */
 const jsonLd = {
   "@context": "https://schema.org",
@@ -326,6 +326,13 @@ const jsonLd = {
       author: { "@type": "Person", name: "Ufuk Şen", url: "https://www.ufuksen.com/ufuk-sen-kimdir" },
       url: TAM_URL,
       inLanguage: "tr-TR",
+      offers: {
+        "@type": "Offer",
+        price: String(FIYAT_TR_SAYI),
+        priceCurrency: "TRY",
+        eligibleRegion: { "@type": "Country", name: "TR" },
+        url: `${TAM_URL}#fiyat`,
+      },
     },
     {
       "@type": "FAQPage",

@@ -5,6 +5,7 @@ Format, Keep a Changelog yaklaşımına yakındır. Tarihler `YYYY-MM-DD` biçim
 ## [Unreleased]
 
 ### Added
+- /en/edge-master İngilizce sayfa ($200) + Türkiye fiyatı 10.000 TL (20 Aralık 2026). TR/EN ortak düzen `src/components/EdgeMasterSayfa.astro`, metinler `src/lib/edge-master-tr.ts` / `edge-master-en.ts`. Ücretsiz Render Fun bandı, 30 derslik YouTube oynatma listesi (tıklayınca yüklenir), şemada Offer (TRY / USD), hreflang eşlemesi, EN sayfa da reklamsız.
 - /edge-master modern tanıtım sayfası (20 Aralık 2026): ayrı Astro sayfası `src/pages/edge-master.astro` (renderfun.com / dolapsihirbazi.com düzeni), "Mimar için ne kadar kolay?" 12 kancalı bölüm, son örnekler galerisi + akşam/gece karşılaştırma, özellikler önce mimari araçlar (A) sonra diğer ana araçlar (B). Ortak veri `src/lib/edge-master-veri.mjs`; görseller `scripts/content/edge-master-ornekler.mjs`. Sürüm 0.22.1, ücretli olacağı yazıldı, fiyat yok.
 
 - Proje kapsamı ve hedef kitlesi

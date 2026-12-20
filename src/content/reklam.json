@@ -40,7 +40,7 @@
       "sebep": "Referans sayfası. Güven veren bir sayfaya reklam koymak güveni düşürür."
     },
     {
-      "kalip": "^/edge-master/?$",
+      "kalip": "^/(en/)?edge-master/?$",
       "sebep": "Kendi ürünümüzün tanıtım sayfası. Ürün sayfalarında reklam yok: ziyaretçiyi ürün yerine reklama göndermek istemiyoruz (18 Aralık 2026)."
     },
     {

@@ -6,10 +6,19 @@
  *  - scripts/content/edge-master-sayfasi.mjs → src/content/pages/edge-master.json
  *    (site araması, şema verisi; sayfa rotası bu JSON'dan ÜRETİLMEZ, bkz. [...slug].astro OZEL_SAYFALAR)
  *
- * Kaynak: claudes/edge-master/docs (PROJE, OZELLIKLER, CHANGELOG). Fiyat yazılmaz.
+ * Kaynak: claudes/edge-master/docs (PROJE, OZELLIKLER, CHANGELOG).
+ * Fiyat: kullanıcı, 20 Aralık 2026 — "Edge Master ücretli bir program : 10.000Tl Türkiye ücreti".
  */
 export const SURUM = "0.22.1";
 export const SURUM_TARIHI = "18 Aralık 2026";
+
+/** Türkiye fiyatı (kullanıcı, 20 Aralık 2026). KDV / lisans süresi söylenmedi, yazılmaz. */
+export const FIYAT_TR = "10.000 TL";
+export const FIYAT_TR_SAYI = 10000;
+
+/** Yurt dışı (İngilizce sayfa) fiyatı (kullanıcı, 20 Aralık 2026: "ingilizce halini hazırla ve oraya 200 dolar ekle"). */
+export const FIYAT_EN = "$200";
+export const FIYAT_EN_SAYI = 200;
 
 export const SSS = [
   [
@@ -30,14 +39,14 @@ export const SSS = [
   ],
   [
     "Render için ayrı program açmak gerekir mi?",
-    "Gerekmiyor. Render penceresi modelin yanında açılıyor; model değiştiğinde render kendiliğinden yenileniyor ve yalnız değişen nesneler yeniden hesaplanıyor. Kamera iki tarafta da aynı anda hareket ediyor.",
+    "Gerekmiyor. Ücretsiz render motoru Render Fun, Edge Master'a ücretsiz olarak eklendi; render penceresi modelin yanında açılıyor; model değiştiğinde render kendiliğinden yenileniyor ve yalnız değişen nesneler yeniden hesaplanıyor. Kamera iki tarafta da aynı anda hareket ediyor.",
   ],
   [
     "Program hangi teknolojiyle yazıldı?",
     "Geometri çekirdeği saf Rust; arayüze WebAssembly ile bağlanıyor, arayüz TypeScript ve three.js, masaüstü kabuğu Tauri 2. Geometri tek yerde yaşadığı için arayüz ile hesap birbirine karışmıyor.",
   ],
   [
-    "Edge Master ücretsiz mi?",
-    "Hayır, Edge Master ücretli bir program olarak sunulacak. Fiyat ve satın alma bilgisi hazır olduğunda bu sayfada yayımlanacak; haber almak ya da programı görmek isterseniz iletişim sayfasından yazabilirsiniz.",
+    "Edge Master'ın fiyatı nedir?",
+    "Edge Master ücretli bir program; Türkiye fiyatı <b>10.000 TL</b>. Satın almak ya da önce programı canlı görmek isterseniz iletişim sayfasından yazabilirsiniz.",
   ],
 ];
