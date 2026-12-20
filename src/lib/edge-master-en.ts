@@ -307,7 +307,7 @@ export const u = {
     "Draw the walls; the program builds the doors, windows, roofs and stairs. Smart architectural modelling with quantities; vertex and face-level sculpt brushes; PDF plan to model and a live render right next to the model. All in one window. (Interface currently in Turkish — the English manual maps every button.)",
   btnOzellik: "Explore features",
   btnFiyat: "Pricing",
-  meta: `v${SURUM} · ${SURUM_TARIHI_EN} · Windows · Rust core`,
+  meta: `v${SURUM} · ${SURUM_TARIHI_EN}`,
   rozet: `Price: ${FIYAT_EN} per year`,
   fiyatSure: "/ year",
   rozet2: "Free render engine included",

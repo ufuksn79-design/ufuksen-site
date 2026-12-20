@@ -302,7 +302,7 @@ export const u = {
     "Duvarı çizin; kapıyı, pencereyi, çatıyı ve merdiveni program kursun. Metrajıyla akıllı mimari modelleme; köşe ve yüz düzeyinde heykel fırçaları; PDF plandan model ve modelin yanında canlı render. Hepsi tek pencerede, Türkçe arayüzle.",
   btnOzellik: "Özellikleri keşfet",
   btnFiyat: "Fiyat",
-  meta: `v${SURUM} · ${SURUM_TARIHI} · Windows · Rust çekirdek`,
+  meta: `v${SURUM} · ${SURUM_TARIHI}`,
   rozet: `Türkiye fiyatı: Yıllık ${FIYAT_TR} · KDV dahil`,
   fiyatSure: "/ yıl",
   rozet2: "Ücretsiz render motoru dahil",
