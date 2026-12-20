@@ -3,7 +3,7 @@ import path from 'node:path'
 import fs from 'node:fs'
 
 const TR = 'C:/Users/ufuks/.claude/projects/C--Users-ufuks-Documents-claudes/75342fa0-d9a6-4a60-b033-125a2790a5fd/tool-results'
-const CIK = 'C:/Users/ufuks/Documents/claudes/ufuksen.com/public/media/edge-master'
+const CIK = path.join(process.cwd(), 'public', 'media', 'edge-master') // proje kokunden calistir
 
 const liste = [
   ['mcp-Claude_Browser-blob-1797613575060-zztvcm.jpg', 'em-arayuz', [960, 640]],
