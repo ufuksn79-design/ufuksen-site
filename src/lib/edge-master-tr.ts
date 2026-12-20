@@ -385,4 +385,13 @@ export const u = {
   dersListeAd: "Edge Master Türkçe Eğitim Seti (30 Ders) — Sıfırdan Uzmanlığa",
   dersBtn: "Oynatma listesini aç",
   dersOynat: "Dersleri burada oynat",
+  /* Yeni düzen (21 Ara 2026) */
+  cubukDemo: "Demo indir",
+  cubukAl: "Satın al",
+  svgCati: "19 çatı tipi",
+  svgMerdiven: "2r + b ≈ 63 cm",
+  galeriOnce: "Önceki görsel",
+  galeriSonra: "Sonraki görsel",
+  modDegistir: "Modu değiştir",
+  sahneEtiket: "Edge Master'ın binayı adım adım kurduğunu gösteren çizim",
 };

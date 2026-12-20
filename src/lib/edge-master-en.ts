@@ -390,4 +390,13 @@ export const u = {
   dersListeAd: "Edge Master Türkçe Eğitim Seti (30 Ders) — Sıfırdan Uzmanlığa",
   dersBtn: "Open the playlist",
   dersOynat: "Play the lessons here",
+  /* New layout (21 Dec 2026) */
+  cubukDemo: "Free trial",
+  cubukAl: "Buy",
+  svgCati: "19 roof types",
+  svgMerdiven: "2r + t ≈ 63 cm",
+  galeriOnce: "Previous image",
+  galeriSonra: "Next image",
+  modDegistir: "Switch mode",
+  sahneEtiket: "Drawing showing Edge Master building a house step by step",
 };
