@@ -1,7 +1,8 @@
 /**
  * Edge Master landing page — ENGLISH texts (20 December 2026).
  * Translation of edge-master-tr.ts; layout in src/components/EdgeMasterSayfa.astro.
- * Price: user, 20 Dec 2026 — "ingilizce halini hazırla ve oraya 200 dolar ekle".
+ * Price: user, 20 Dec 2026 — "ingilizce halini hazırla ve oraya 200 dolar ekle"; licence 1 year ("lisans 1 yıllık").
+ * VAT was confirmed only for the TL price, so nothing is said about tax on $200.
  *
  * HONESTY NOTE: the program's interface is Turkish only. The page says so
  * (hero + FAQ) and never implies an English UI (AGENTS.md §5). Tool names are
@@ -270,7 +271,7 @@ export const SSS: [string, string][] = [
   ],
   [
     "How much does Edge Master cost?",
-    "Edge Master is paid software: <b>$200</b>. To buy it, or to see the program live first, write via the contact page.",
+    "Edge Master is paid software: <b>$200</b> for a <b>1-year licence</b>. To buy it, or to see the program live first, write via the contact page.",
   ],
 ];
 
@@ -291,7 +292,7 @@ export const u = {
   btnOzellik: "Explore features",
   btnFiyat: "Pricing",
   meta: `v${SURUM} · ${SURUM_TARIHI_EN} · Windows · Rust core`,
-  rozet: `Price: ${FIYAT_EN}`,
+  rozet: `Price: ${FIYAT_EN} · 1-year licence`,
   rozet2: "Free render engine included",
   heroAlt:
     "A three-storey house project open in Edge Master: glass-railed balconies, entrance stairs, architecture toolbar on the left, hierarchy panel on the right",
@@ -333,6 +334,8 @@ export const u = {
   fiyatBaslik: "One program, every tool",
   fiyatAd: "Edge Master",
   fiyat: FIYAT_EN,
+  fiyatAlt: "1-year licence",
+  kdvDahil: false,
   fiyatSayi: FIYAT_EN_SAYI,
   paraBirimi: "USD",
   bolge: "",
@@ -354,7 +357,7 @@ export const u = {
   sssUst: "FAQ",
   sssBaslik: "Common questions",
   cagriBaslik: "Want to see Edge Master up close?",
-  cagriMetin: `Write to buy it, or to see the program live first. Price: ${FIYAT_EN}.`,
+  cagriMetin: `Write to buy it, or to see the program live first. Price: ${FIYAT_EN} for a 1-year licence.`,
   cagriBtn: "Get in touch",
   cagriKil: "Download the manual",
   acikIsler: "Open items: per-brush dynamic topology and a code-signed installer. This page will be updated when they ship.",

@@ -68,6 +68,13 @@ const jsonLd = {
         "@type": "Offer",
         price: String(u.fiyatSayi),
         priceCurrency: u.paraBirimi,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: String(u.fiyatSayi),
+          priceCurrency: u.paraBirimi,
+          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "ANN" },
+          ...(u.kdvDahil ? { valueAddedTaxIncluded: true } : {}),
+        },
         ...(u.bolge ? { eligibleRegion: { "@type": "Country", name: u.bolge } } : {}),
         url: `${TAM}#fiyat`,
       },
@@ -281,6 +288,7 @@ const jsonLd = {
         <div class="em-fiyat__kart">
           <p class="em-fiyat__ad">{u.fiyatAd}</p>
           <p class="em-fiyat__tutar">{u.fiyat}</p>
+          <p class="em-fiyat__alt">{u.fiyatAlt}</p>
           <ul>{u.fiyatMaddeler.map((m: string) => <li>{m}</li>)}</ul>
           <a class="em-btn em-btn--ana" href={u.iletisim}>{u.fiyatBtn}</a>
           <p class="em-not">{u.fiyatNot}</p>
@@ -747,7 +755,8 @@ const jsonLd = {
     box-shadow: 0 30px 70px -40px rgba(25, 181, 160, 0.6);
   }
   .em-fiyat__ad { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t); }
-  .em-fiyat__tutar { margin: 0.5rem 0 1.25rem; font-size: clamp(2.4rem, 1.8rem + 2.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .em-fiyat__alt { margin: 0 0 1.25rem; color: var(--t); font-weight: 600; font-size: 0.95rem; }
+  .em-fiyat__tutar { margin: 0.5rem 0 0.35rem; font-size: clamp(2.4rem, 1.8rem + 2.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
   .em-fiyat__kart ul { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.55rem; }
   .em-fiyat__kart li { position: relative; padding-left: 1.6rem; color: var(--c-text-muted); line-height: 1.5; }
   .em-fiyat__kart li::before { content: "✓"; position: absolute; left: 0; color: var(--t); font-weight: 700; }

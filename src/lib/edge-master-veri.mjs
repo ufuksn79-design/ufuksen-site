@@ -12,7 +12,7 @@
 export const SURUM = "0.22.1";
 export const SURUM_TARIHI = "18 Aralık 2026";
 
-/** Türkiye fiyatı (kullanıcı, 20 Aralık 2026). KDV / lisans süresi söylenmedi, yazılmaz. */
+/** Türkiye fiyatı (kullanıcı, 20 Aralık 2026): KDV dahil, lisans 1 yıllık. */
 export const FIYAT_TR = "10.000 TL";
 export const FIYAT_TR_SAYI = 10000;
 
@@ -47,6 +47,6 @@ export const SSS = [
   ],
   [
     "Edge Master'ın fiyatı nedir?",
-    "Edge Master ücretli bir program; Türkiye fiyatı <b>10.000 TL</b>. Satın almak ya da önce programı canlı görmek isterseniz iletişim sayfasından yazabilirsiniz.",
+    "Edge Master ücretli bir program; Türkiye fiyatı KDV dahil <b>10.000 TL</b>, lisans <b>1 yıllık</b>. Satın almak ya da önce programı canlı görmek isterseniz iletişim sayfasından yazabilirsiniz.",
   ],
 ];
