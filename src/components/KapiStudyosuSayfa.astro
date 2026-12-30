@@ -64,6 +64,12 @@ const jsonLd = {
         "@type": "Offer",
         price: String(u.fiyatSayi),
         priceCurrency: u.paraBirimi,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: String(u.fiyatSayi),
+          priceCurrency: u.paraBirimi,
+          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "ANN" },
+        },
         url: `${TAM}#fiyat`,
       },
     },
@@ -111,13 +117,26 @@ const hero = img("ks-render-ceviz");
           </a>
           <a class="ks-btn ks-btn--ikinci" href="#fiyat">{u.btnFiyat} · {u.fiyat}</a>
         </div>
-        <p class="ks-meta">{u.rozet} · {u.surumNot}</p>
+        <p class="ks-meta">{u.fiyat} · <span class="altin">{u.lisans}</span> · Windows · {u.surumNot}</p>
       </div>
       <figure class="ks-hero__kapi">
-        <div class="ks-kasa">
-          <img src={hero.src} srcset={hero.srcset} sizes="(min-width: 1000px) 520px, 92vw" width={hero.w} height={hero.h} alt={u.heroAlt} fetchpriority="high" />
+        <div class="ks-kapi" data-kapi>
+          <div class="ks-kapi__pervaz">
+            <div class="ks-kapi__bosluk">
+              <img src={hero.src} srcset={hero.srcset} sizes="(min-width: 1000px) 440px, 80vw" width={hero.w} height={hero.h} alt={u.heroAlt} fetchpriority="high" />
+              <button class="ks-kapi__kanat" type="button" aria-label={u.kapiAc} aria-pressed="true" data-kanat>
+                <span class="ks-kapi__panel ks-kapi__panel--ust"></span>
+                <span class="ks-kapi__panel ks-kapi__panel--alt"></span>
+                <span class="ks-kapi__kol"></span>
+                <span class="ks-kapi__mentese" style="top:9%"></span>
+                <span class="ks-kapi__mentese" style="top:48%"></span>
+                <span class="ks-kapi__mentese" style="top:86%"></span>
+              </button>
+            </div>
+          </div>
+          <span class="ks-kapi__esik"></span>
         </div>
-        <figcaption>{u.heroNot}</figcaption>
+        <figcaption>{u.kapiIpucu} {u.heroNot}</figcaption>
       </figure>
     </section>
 
@@ -125,7 +144,7 @@ const hero = img("ks-render-ceviz");
     <section class="ks-sayilar" aria-label={u.sayilarEtiket}>
       {u.sayilar.map(([s, e, a]) => (
         <div class="ks-sayi" data-r>
-          <b>{s}</b>
+          <b class:list={{ uzun: s.length > 4 }}>{s}</b>
           <span>{e}</span>
           <small>{a}</small>
         </div>
@@ -251,6 +270,7 @@ const hero = img("ks-render-ceviz");
         <div class="ks-fiyat__sag">
           <p class="ks-fiyat__ad">{u.fiyatAd}</p>
           <p class="ks-fiyat__tutar">{u.fiyat}</p>
+          <p class="ks-fiyat__lisans altin">{u.lisans}</p>
           <p class="ks-fiyat__alt">{u.fiyatAlt}</p>
           <a class="ks-btn ks-btn--ana ks-btn--tam" href={WA_AL} target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={WA_IKON} />{u.waBtn}
@@ -278,7 +298,9 @@ const hero = img("ks-render-ceviz");
     </section>
 
     <!-- ============ 9. SON ÇAĞRI ============ -->
-    <section class="ks-cagri" data-cagri>
+    <section class="ks-cagri" data-cagri data-kapi-ac>
+      <span class="ks-cagri__kanat ks-cagri__kanat--sol" aria-hidden="true"><i></i><i></i></span>
+      <span class="ks-cagri__kanat ks-cagri__kanat--sag" aria-hidden="true"><i></i><i></i></span>
       <h2>{u.cagriBaslik}</h2>
       <p>{u.cagriGiris}</p>
       <div class="ks-btnlar">
@@ -291,7 +313,7 @@ const hero = img("ks-render-ceviz");
 
     <!-- Alt satın alma çubuğu -->
     <div class="ks-cubuk" data-cubuk aria-hidden="true">
-      <div class="ks-cubuk__ad"><b>{ad}</b><span>{u.fiyat}</span></div>
+      <div class="ks-cubuk__ad"><b>{ad}</b><span>{u.fiyat} · <span class="altin">{u.lisans}</span></span></div>
       <a class="ks-btn ks-btn--ikinci" href={WA_DEMO} target="_blank" rel="noopener" tabindex="-1">{u.cubukDemo}</a>
       <a class="ks-btn ks-btn--ana" href={WA_AL} target="_blank" rel="noopener" tabindex="-1">{u.cubukAl}</a>
     </div>
@@ -310,7 +332,7 @@ const hero = img("ks-render-ceviz");
     const temizle: (() => void)[] = [];
 
     /* Belirerek gelme */
-    const ogeler = kok.querySelectorAll<HTMLElement>("[data-r]");
+    const ogeler = kok.querySelectorAll<HTMLElement>("[data-r], [data-kapi-ac]");
     if (azHareket() || !("IntersectionObserver" in window)) {
       ogeler.forEach((o) => o.classList.add("gor"));
     } else {
@@ -319,6 +341,17 @@ const hero = img("ks-render-ceviz");
         { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
       );
       ogeler.forEach((o) => io.observe(o));
+    }
+
+    /* Giriş kapısı: yüklenince açılır, tıklayınca açılır / kapanır */
+    const kapi = kok.querySelector<HTMLElement>("[data-kapi]");
+    const kanat = kapi?.querySelector<HTMLButtonElement>("[data-kanat]");
+    if (kapi && kanat) {
+      const ac = (a: boolean) => { kapi.classList.toggle("acik", a); kanat.setAttribute("aria-pressed", String(a)); };
+      ac(false);
+      const t = window.setTimeout(() => ac(true), azHareket() ? 0 : 700);
+      /* Açıkken kanat yana döner: tıklama bütün kapı boşluğundan alınır (kanat düğmesi klavye için) */
+      kapi.addEventListener("click", () => { window.clearTimeout(t); ac(!kapi.classList.contains("acik")); });
     }
 
     /* Çıktı hikâyesi: ekran ortasına en yakın kart seçilir (hızlı kaydırmada atlanmaz) */
@@ -435,6 +468,12 @@ const hero = img("ks-render-ceviz");
   }
   .ks :global(.t) { color: var(--w2); }
   .ks :global(b) { color: var(--c-text); }
+  /* Altın sarısı vurgu (kullanıcı, 30 Ara: lisans süresi altın sarısıyla) */
+  .ks :global(.altin) {
+    background: linear-gradient(180deg, #ffe39a, #f0b93a 55%, #c98a1c); -webkit-background-clip: text; background-clip: text;
+    color: transparent; font-weight: 700;
+  }
+  .ks-fiyat__lisans { margin: -0.1rem 0 0; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); letter-spacing: 0.01em; }
 
   /* ---------- ortak ---------- */
   .ks section { padding: clamp(3rem, 2rem + 4vw, 6rem) var(--pad); }
@@ -442,7 +481,11 @@ const hero = img("ks-render-ceviz");
     font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--w2); margin: 0 0 0.9rem; display: inline-flex; align-items: center; gap: 0.6rem;
   }
-  .ks-ust::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+  .ks-ust::before {
+    content: ""; width: 9px; height: 14px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Ccircle cx='5' cy='5' r='4'/%3E%3Cpath d='M3 7h4l1.6 9H1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Ccircle cx='5' cy='5' r='4'/%3E%3Cpath d='M3 7h4l1.6 9H1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
   .ks h2 { font-size: clamp(1.7rem, 1.1rem + 2.4vw, 2.8rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 1rem; text-wrap: balance; }
   .ks h3 { margin: 0 0 0.5rem; line-height: 1.25; }
   .ks-giris { color: var(--c-text-muted); font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.65; max-width: 62ch; margin: 0; }
@@ -503,28 +546,67 @@ const hero = img("ks-render-ceviz");
   }
 
   .ks-hero__kapi { margin: 0; }
-  .ks-kasa {
-    position: relative; border-radius: 18px; padding: 10px;
-    background: linear-gradient(145deg, #6d4520, #3a2410 55%, #5b391a);
-    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 220, 170, 0.18);
+  /* Kapı: pervaz + boşluk (arkada render) + menteşeden dönen panelli kanat */
+  .ks-kapi { width: min(100%, 440px); margin: 0 auto; perspective: 1800px; cursor: pointer; }
+  .ks-kapi__pervaz {
+    padding: 18px 18px 0; border-radius: 6px 6px 0 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 230, 190, 0.05) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg, #8a5a2e, #6a4220);
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25), inset 0 0 0 6px rgba(255, 220, 170, 0.08), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
   }
-  .ks-kasa img { display: block; width: 100%; height: auto; border-radius: 10px; aspect-ratio: 1024 / 712; object-fit: cover; }
+  .ks-kapi__bosluk {
+    position: relative; aspect-ratio: 5 / 8; transform-style: preserve-3d;
+    background: #120c06; box-shadow: inset 0 0 0 4px #3a2410, inset 0 0 0 5px rgba(0, 0, 0, 0.6);
+  }
+  .ks-kapi__bosluk img { position: absolute; inset: 5px 5px 0; width: calc(100% - 10px); height: calc(100% - 5px); object-fit: cover; object-position: 50% 50%; }
+  .ks-kapi__esik { display: block; height: 10px; margin: 0 -14px; border-radius: 3px; background: linear-gradient(180deg, #b78a52, #6b4524); box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.9); }
+  .ks-kapi__kanat {
+    position: absolute; inset: 5px 5px 0; padding: 0; border: 0; cursor: pointer; transform-origin: 0 50%;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 7%, transparent 93%, rgba(0, 0, 0, 0.32)),
+      repeating-linear-gradient(90deg, rgba(255, 230, 190, 0.04) 0 2px, transparent 2px 7px, rgba(0, 0, 0, 0.06) 7px 9px, transparent 9px 15px),
+      linear-gradient(180deg, #6e4423, #55331a 55%, #6a4121);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 18px 0 40px -18px rgba(0, 0, 0, 0.8);
+    transform: rotateY(-80deg);
+  }
+  .ks[data-js] .ks-kapi__kanat { transform: rotateY(0); transition: transform 1.3s cubic-bezier(0.5, 0, 0.2, 1); }
+  .ks[data-js] .ks-kapi.acik .ks-kapi__kanat { transform: rotateY(-80deg); }
+  .ks[data-js] .ks-kapi:not(.acik) .ks-kapi__kanat:hover { transform: rotateY(-10deg); }
+  .ks-kapi__kanat:focus-visible { outline: 2px solid var(--w2); outline-offset: 4px; }
+  .ks-kapi__panel {
+    position: absolute; left: 15%; right: 15%; border-radius: 3px;
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.28), inset 0 0 0 6px rgba(255, 220, 170, 0.07), inset 0 0 0 7px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 220, 170, 0.12);
+  }
+  .ks-kapi__panel--ust { top: 7%; height: 47%; }
+  .ks-kapi__panel--alt { top: 60%; height: 33%; }
+  .ks-kapi__kol { position: absolute; right: 8%; top: 54%; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f3d9a8, #b8863f 60%, #7a5524); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); }
+  .ks-kapi__kol::before { content: ""; position: absolute; right: 6px; top: 4px; width: 48px; height: 7px; border-radius: 4px; background: linear-gradient(180deg, #f1d39d, #b8863f 60%, #8a6230); box-shadow: 0 3px 5px rgba(0, 0, 0, 0.55); }
+  .ks-kapi__kol::after { content: ""; position: absolute; left: 4px; top: 30px; width: 7px; height: 12px; border-radius: 4px 4px 1px 1px; background: radial-gradient(circle at 50% 30%, #1a0f06 2px, transparent 2.5px), linear-gradient(#c99a55, #8a6230); }
+  .ks-kapi__mentese { position: absolute; left: -3px; width: 7px; height: 7%; border-radius: 3px; background: linear-gradient(90deg, #8a6230, #e6c58c, #8a6230); }
   .ks-hero__kapi figcaption { font-size: 0.78rem; color: var(--c-text-faint); margin-top: 0.7rem; text-align: center; }
   @media (min-width: 1000px) {
-    .ks-hero { grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; min-height: min(86vh, 760px); }
-    @media (prefers-reduced-motion: no-preference) {
-      .ks-kasa { transform: perspective(1400px) rotateY(-9deg) rotateX(2deg); transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
-      .ks-hero__kapi:hover .ks-kasa { transform: perspective(1400px) rotateY(-3deg); }
-    }
+    .ks-hero { grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; min-height: min(86vh, 760px); }
   }
+  @media (max-width: 999px) { .ks-kapi { width: min(80vw, 340px); } }
 
   /* ================= 2. RAKAMLAR ================= */
-  .ks-sayilar {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--c-line);
-    padding: 0 !important; margin: 0 var(--pad); border: 1px solid var(--c-line); border-radius: 18px; overflow: hidden;
+  .ks-sayilar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; padding: 0 !important; margin: 0 var(--pad); }
+  .ks-sayi {
+    --vida: radial-gradient(circle, #d8b277 0 2px, #6b4a22 2.5px, transparent 3px);
+    position: relative; padding: 1.4rem 1.2rem 1.3rem; display: grid; gap: 0.2rem; align-content: start; text-align: center; border-radius: 10px;
+    background:
+      var(--vida) 8px 8px / 10px 10px no-repeat, var(--vida) calc(100% - 8px) 8px / 10px 10px no-repeat,
+      var(--vida) 8px calc(100% - 8px) / 10px 10px no-repeat, var(--vida) calc(100% - 8px) calc(100% - 8px) / 10px 10px no-repeat,
+      repeating-linear-gradient(90deg, rgba(255, 230, 190, 0.03) 0 2px, transparent 2px 8px),
+      linear-gradient(180deg, #3b2614, #24170b);
+    border: 1px solid rgba(232, 182, 115, 0.35); box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.25), inset 0 0 0 5px rgba(232, 182, 115, 0.15);
   }
-  .ks-sayi { background: var(--c-surface, #111); padding: 1.4rem 1.2rem; display: grid; gap: 0.2rem; align-content: start; }
-  .ks-sayi b { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); letter-spacing: -0.02em; color: var(--w2); line-height: 1.05; }
+  .ks-sayi b {
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); letter-spacing: -0.01em; line-height: 1.05; font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(180deg, #f6dcaa, #c8893f 70%, #a06a2c); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .ks-sayi b.uzun { font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem); white-space: nowrap; padding-block: 0.15em; }
   .ks-sayi span { font-weight: 650; }
   .ks-sayi small { color: var(--c-text-faint); font-size: 0.8rem; line-height: 1.4; }
   @media (min-width: 760px) { .ks-sayilar { grid-template-columns: repeat(3, 1fr); } }
@@ -559,10 +641,13 @@ const hero = img("ks-render-ceviz");
     }
     .ks-cik__resimler img.etkin { opacity: 1; transform: none; }
     .ks-cik__adimlar { gap: 0; }
-    .ks-adim { min-height: 52vh; display: flex; flex-direction: column; justify-content: center; border: 0; background: none; border-left: 2px solid var(--c-line); border-radius: 0; padding: 1rem 0 1rem 1.6rem; }
+    .ks-adim { min-height: 52vh; display: flex; flex-direction: column; justify-content: center; border: 0; background: none; border-radius: 0; padding: 1rem 0 1rem 1.8rem; }
     .ks-adim__resim { display: none; }
     .ks[data-js] .ks-adim { opacity: 0.35; }
-    .ks[data-js] .ks-adim.etkin { opacity: 1; border-left-color: var(--w2); }
+    .ks-adim { position: relative; border-left: 6px solid #4a2f17; }
+    .ks-adim::before { content: ""; position: absolute; left: -9px; top: 50%; width: 12px; height: 46px; margin-top: -23px; border-radius: 4px; background: linear-gradient(90deg, #6b4a22, #8a6230); opacity: 0.5; transition: background 0.3s, opacity 0.3s; }
+    .ks[data-js] .ks-adim.etkin { opacity: 1; border-left-color: #6a4220; }
+    .ks[data-js] .ks-adim.etkin::before { opacity: 1; background: linear-gradient(90deg, #8a6230, #f1d39d, #8a6230); }
     .ks-adim h3 { font-size: 1.45rem; }
   }
 
@@ -591,17 +676,25 @@ const hero = img("ks-render-ceviz");
 
   /* ================= 5. KANCALAR ================= */
   .ks-kanca__izgara { display: grid; gap: 1rem; }
+  .ks-kanca__izgara { perspective: 1600px; }
   .ks-kart {
-    position: relative; border: 1px solid var(--c-line); border-radius: 18px; padding: 1.5rem 1.4rem 1.4rem;
-    background: linear-gradient(180deg, rgba(200, 137, 63, 0.06), transparent 60%);
-    transition: border-color 0.25s, transform 0.25s;
+    position: relative; border-radius: 6px; padding: 1.7rem 2.4rem 1.7rem 1.6rem; transform-origin: 0 50%;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 6%, transparent 94%, rgba(0, 0, 0, 0.3)),
+      repeating-linear-gradient(90deg, rgba(255, 230, 190, 0.025) 0 2px, transparent 2px 7px, rgba(0, 0, 0, 0.05) 7px 9px, transparent 9px 15px),
+      linear-gradient(180deg, #33210f, #24170b);
+    border: 1px solid rgba(232, 182, 115, 0.2);
+    box-shadow: inset 0 0 0 9px rgba(0, 0, 0, 0.12);
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s, border-color 0.3s;
   }
-  .ks-kart:hover { border-color: var(--w-line); transform: translateY(-3px); }
-  .ks-kart h3 { font-size: 1.18rem; letter-spacing: -0.01em; margin: 0.9rem 0 0.6rem; }
-  .ks-kart p { margin: 0; color: var(--c-text-muted); line-height: 1.6; font-size: 0.95rem; }
+  .ks-kart::before { content: ""; position: absolute; inset: 10px; border-radius: 3px; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 0 0 4px rgba(232, 182, 115, 0.08), inset 0 0 0 5px rgba(0, 0, 0, 0.3); }
+  .ks-kart::after { content: ""; position: absolute; right: 13px; top: 50%; width: 6px; height: 26px; margin-top: -13px; border-radius: 3px; background: linear-gradient(90deg, #8a6230, #f1d39d, #8a6230); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+  .ks-kart:hover { transform: rotateY(-7deg); border-color: var(--w-line); box-shadow: inset 0 0 0 9px rgba(0, 0, 0, 0.12), 24px 10px 40px -20px rgba(0, 0, 0, 0.9); }
+  .ks-kart h3 { position: relative; font-size: 1.15rem; letter-spacing: -0.01em; margin: 0.9rem 0 0.6rem; }
+  .ks-kart p { position: relative; margin: 0; color: var(--c-text-muted); line-height: 1.6; font-size: 0.95rem; }
   .ks-rozet {
-    display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; padding: 0.22rem 0.55rem;
-    border: 1px dashed var(--w); color: var(--w2); border-radius: 6px; letter-spacing: 0.04em;
+    position: relative; display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 4px; letter-spacing: 0.04em;
+    background: linear-gradient(180deg, #f1d39d, #c8893f); color: #2a1a08; font-weight: 700; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   }
   @media (min-width: 700px) { .ks-kanca__izgara { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1150px) { .ks-kanca__izgara { grid-template-columns: repeat(4, 1fr); } }
@@ -633,20 +726,26 @@ const hero = img("ks-render-ceviz");
 
   /* ================= 7. FİYAT ================= */
   .ks-fiyat__kart {
-    display: grid; border-radius: 24px; overflow: hidden; border: 1px solid var(--w-line);
+    display: grid; border-radius: 6px 6px 0 0; overflow: hidden; border: 16px solid #6a4220; border-bottom-width: 10px;
+    border-image: linear-gradient(180deg, #8a5a2e, #5e3a1c) 1;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 40px 80px -40px rgba(0, 0, 0, 0.9);
     background: radial-gradient(80% 120% at 100% 0%, rgba(200, 137, 63, 0.16), transparent 60%), var(--c-surface, transparent);
   }
   .ks-fiyat__sol, .ks-fiyat__sag { padding: clamp(1.5rem, 1rem + 2vw, 2.8rem); }
   .ks-fiyat__sol ul { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
   .ks-fiyat__sol li { padding-left: 1.7rem; position: relative; color: var(--c-text-muted); line-height: 1.55; }
   .ks-fiyat__sol li::before { content: "✓"; position: absolute; left: 0; color: var(--w2); font-weight: 700; }
-  .ks-fiyat__sag { border-top: 1px dashed var(--w-line); display: grid; gap: 0.7rem; align-content: center; }
+  .ks-fiyat__sag {
+    position: relative; border-top: 1px dashed var(--w-line); display: grid; gap: 0.7rem; align-content: center;
+    background: repeating-linear-gradient(90deg, rgba(255, 230, 190, 0.025) 0 2px, transparent 2px 7px), linear-gradient(180deg, rgba(110, 68, 35, 0.35), rgba(60, 36, 18, 0.35));
+  }
   .ks-fiyat__ad { margin: 0; font-weight: 650; color: var(--c-text-muted); }
   .ks-fiyat__tutar { margin: 0; font-size: clamp(2.6rem, 2rem + 2.6vw, 3.8rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1; color: var(--w2); }
   .ks-fiyat__alt { margin: 0 0 0.6rem; color: var(--c-text-faint); font-size: 0.9rem; }
   @media (min-width: 820px) {
     .ks-fiyat__kart { grid-template-columns: 1.05fr 0.95fr; }
-    .ks-fiyat__sag { border-top: 0; border-left: 1px dashed var(--w-line); }
+    .ks-fiyat__sag { border-top: 0; border-left: 4px solid #3a2410; }
+    .ks-fiyat__sag::before { content: ""; position: absolute; left: 14px; top: 50%; width: 7px; height: 34px; margin-top: -17px; border-radius: 4px; background: linear-gradient(90deg, #8a6230, #f1d39d, #8a6230); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6); }
   }
 
   /* ================= 8. SSS ================= */
@@ -665,7 +764,28 @@ const hero = img("ks-render-ceviz");
     background: radial-gradient(70% 120% at 50% 0%, rgba(232, 182, 115, 0.22), transparent 70%), linear-gradient(180deg, #2a1c0f, #18110a);
     border: 1px solid var(--w-line);
   }
+  .ks-cagri { position: relative; overflow: hidden; perspective: 1600px; border-radius: 8px 8px 0 0; border: 14px solid #6a4220; border-bottom: 0; border-image: linear-gradient(180deg, #8a5a2e, #5e3a1c) 1; }
+  .ks-cagri > :not(.ks-cagri__kanat) { position: relative; }
   .ks-cagri h2 { max-width: 22ch; margin-inline: auto; }
+  .ks-cagri__kanat {
+    position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; pointer-events: none; display: none;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 230, 190, 0.04) 0 2px, transparent 2px 7px, rgba(0, 0, 0, 0.06) 7px 9px, transparent 9px 15px),
+      linear-gradient(180deg, #6e4423, #55331a 55%, #6a4121);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+    transition: transform 1.5s cubic-bezier(0.5, 0, 0.2, 1) 0.25s, opacity 0.5s ease 1.3s;
+  }
+  .ks-cagri__kanat i { position: absolute; left: 14%; right: 14%; border-radius: 3px; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.28), inset 0 0 0 6px rgba(255, 220, 170, 0.07), inset 0 0 0 7px rgba(0, 0, 0, 0.25); }
+  .ks-cagri__kanat i:first-child { top: 10%; height: 45%; }
+  .ks-cagri__kanat i:last-child { top: 62%; height: 28%; }
+  .ks-cagri__kanat--sol { left: 0; transform-origin: 0 50%; }
+  .ks-cagri__kanat--sag { right: 0; transform-origin: 100% 50%; }
+  .ks-cagri__kanat--sol::after, .ks-cagri__kanat--sag::after { content: ""; position: absolute; top: 50%; width: 7px; height: 34px; margin-top: -17px; border-radius: 4px; background: linear-gradient(90deg, #8a6230, #f1d39d, #8a6230); }
+  .ks-cagri__kanat--sol::after { right: 14px; }
+  .ks-cagri__kanat--sag::after { left: 14px; }
+  .ks[data-js] .ks-cagri__kanat { display: block; }
+  .ks[data-js] .ks-cagri.gor .ks-cagri__kanat--sol { transform: rotateY(-95deg); opacity: 0; }
+  .ks[data-js] .ks-cagri.gor .ks-cagri__kanat--sag { transform: rotateY(95deg); opacity: 0; }
   .ks-cagri p { color: var(--c-text-muted); max-width: 56ch; margin: 0 auto; line-height: 1.6; }
   .ks-cagri .ks-btnlar { justify-content: center; }
 

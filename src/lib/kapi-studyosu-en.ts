@@ -23,6 +23,7 @@ export const u: typeof UTR = {
   paraBirimi: "TRY",
   fiyatSayi: FIYAT_TR_SAYI,
   fiyat: FIYAT_EN,
+  lisans: "1-year licence",
   surum: SURUM,
 
   ustHero: "Desktop software for door makers",
@@ -35,6 +36,8 @@ export const u: typeof UTR = {
   btnFiyat: "See price",
   heroAlt: "Door Studio render window: walnut veneer door, wall sconces and a potted plant",
   heroNot: "Captured from the program's render window.",
+  kapiAc: "Open or close the door",
+  kapiIpucu: "Click the door to open or close it.",
   rozet: `${FIYAT_EN} · Windows`,
 
   cikUst: "One design, every output",
@@ -182,7 +185,7 @@ export const u: typeof UTR = {
   sssBaslik: "Common questions",
   sss: [
     ["Who is Door Studio for?", "Door workshops, factories and companies selling interior doors. You design the frame, architrave and leaf and get production output (drawings, cutting list, CNC code, labels) and sales output (quote, brochure, render) from the same program."],
-    ["How much does it cost?", `Door Studio desktop software costs <b>${FIYAT_EN}</b>. To buy, just send a WhatsApp message.`],
+    ["How much does it cost?", `Door Studio desktop software costs <b>${FIYAT_EN}</b> with a <b class="altin">1-year licence</b>. To buy, just send a WhatsApp message.`],
     ["Can I try it before buying?", "Yes. The demo runs for 5 days and, since version 0.9.11, has every feature unlocked; only the time is limited. It needs an internet connection while running. Message us on WhatsApp and the installer will be sent to you."],
     ["Do I need any other software?", "No. It is a standalone Windows program; design, drawings, CNC code, quotes and rendering are built in. DXF, STEP, CSV and PDF output passes data to your other programs and machines."],
     ["Will it work with my CNC machine?", "The program writes G-code for leaf faces, hinge / lock edges and frame jambs; you enter settings such as cutter diameter, spindle speed, feed, pass depth and safe Z. We recommend testing the code in your own control software before the first run on your machine."],

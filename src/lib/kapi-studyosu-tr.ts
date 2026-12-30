@@ -6,7 +6,7 @@
  * docs/yenilikler-*.md) ve "Kapı Stüdyosu Reklam ve Pazarlama" oturumunun kancaları.
  * Her özellik programda var; süre / hız kıyası yazılmadı (yalnız README'de ölçülen 3B yenilenme).
  * Fiyat kullanıcıdan (30 Ara 2026): "fiyat olarak 25.000Tl olarak fiyatlandır".
- * KDV ve lisans süresi kullanıcı onaylamadığı için yazılmadı.
+ * Lisans 1 yıllık (kullanıcı, 30 Ara 2026: "lisansın 1 yıllık olduğunu altın sarısı ile yaz"). KDV yazılmadı (onaylanmadı).
  * KURAL: sitede programın hangi teknolojiyle yazıldığı yazılmaz.
  */
 import { SURUM, FIYAT_TR, FIYAT_TR_SAYI } from "./kapi-studyosu-veri.mjs";
@@ -26,6 +26,7 @@ export const u = {
   paraBirimi: "TRY",
   fiyatSayi: FIYAT_TR_SAYI,
   fiyat: FIYAT_TR,
+  lisans: "1 yıllık lisans",
   surum: SURUM,
 
   ustHero: "Kapı üreticileri için masaüstü program",
@@ -38,6 +39,8 @@ export const u = {
   btnFiyat: "Fiyatı gör",
   heroAlt: "Kapı Stüdyosu render penceresi: ceviz kaplama kapı, duvar aplikleri ve saksıda bitki",
   heroNot: "Programın render penceresinden alınmış görüntü.",
+  kapiAc: "Kapıyı aç ya da kapat",
+  kapiIpucu: "Kapıya tıklayın: açılır, kapanır.",
   rozet: `${FIYAT_TR} · Windows`,
 
   /* Çıktı hikâyesi: kaydırdıkça ekran değişir. [etiket, başlık, metin, görsel] */
@@ -192,7 +195,7 @@ export const u = {
   sssBaslik: "Aklınıza takılanlar",
   sss: [
     ["Kapı Stüdyosu kimin için?", "Kapı üreten atölyeler, fabrikalar ve iç kapı satan firmalar için. Kasa, pervaz ve kanadı tasarlayıp üretim çıktısını (pafta, kesim listesi, CNC kodu, etiket) ve satış çıktısını (teklif, broşür, render) aynı programdan alırsınız."],
-    ["Fiyatı ne kadar?", `Kapı Stüdyosu masaüstü programının fiyatı <b>${FIYAT_TR}</b>. Satın almak için WhatsApp'tan yazmanız yeterli.`],
+    ["Fiyatı ne kadar?", `Kapı Stüdyosu masaüstü programının fiyatı <b>${FIYAT_TR}</b>, lisans <b class="altin">1 yıllık</b>. Satın almak için WhatsApp'tan yazmanız yeterli.`],
     ["Satın almadan deneyebilir miyim?", "Evet. Demo 5 gün çalışır ve 0.9.11 sürümünden beri bütün özellikleri açıktır; yalnız süresi sınırlıdır. Çalışırken internet bağlantısı ister. Demo için WhatsApp'tan yazın, kurulum dosyası size gönderilsin."],
     ["Başka bir programa ihtiyaç var mı?", "Hayır. Kendi başına çalışan bir Windows programı; tasarım, pafta, CNC kodu, teklif ve render içinde. DXF, STEP, CSV ve PDF çıktısıyla diğer programlarınıza ve makinelerinize veri verir."],
     ["CNC makinemde çalışır mı?", "Program kanat yüzleri, menteşe / kilit kenarları ve kasa dikmeleri için G-kodu yazar; freze çapı, devir, ilerleme, paso derinliği ve güvenli Z gibi ayarları siz girersiniz. Makinenize ilk kez göndermeden önce kodu kendi kontrol programınızda denemenizi öneririz."],

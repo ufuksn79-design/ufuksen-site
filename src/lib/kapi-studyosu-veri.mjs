@@ -4,7 +4,7 @@
  * Kaynak proje: E:\Projeler\kapi-studyo-masaustu (package.json sürümü).
  *
  * Fiyat (kullanıcı, 30 Aralık 2026): "fiyat olarak 25.000Tl olarak fiyatlandır".
- * KDV dahil / hariç ve lisans süresi kullanıcıdan gelmedi: sayfada yazılmaz.
+ * Lisans 1 yıllık (kullanıcı, 30 Aralık 2026). KDV dahil / hariç kullanıcıdan gelmedi: sayfada yazılmaz.
  * Demo indirme bağlantısı yok: demo WhatsApp'tan istenir (kurulum dosyası kullanıcı tarafından gönderilir).
  */
 export const SURUM = "0.9.11";
