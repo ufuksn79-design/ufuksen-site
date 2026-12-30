@@ -1,0 +1,211 @@
+/**
+ * Kapı Stüdyosu tanıtım sayfası — TÜRKÇE metinler (30 Aralık 2026).
+ * Düzen: src/components/KapiStudyosuSayfa.astro. İngilizcesi: kapi-studyosu-en.ts.
+ *
+ * Kaynak: E:\Projeler\kapi-studyo-masaustu (README sürüm özeti 0.1–0.9.11, docs/LISANS-DEMO.md,
+ * docs/yenilikler-*.md) ve "Kapı Stüdyosu Reklam ve Pazarlama" oturumunun kancaları.
+ * Her özellik programda var; süre / hız kıyası yazılmadı (yalnız README'de ölçülen 3B yenilenme).
+ * Fiyat kullanıcıdan (30 Ara 2026): "fiyat olarak 25.000Tl olarak fiyatlandır".
+ * KDV ve lisans süresi kullanıcı onaylamadığı için yazılmadı.
+ * KURAL: sitede programın hangi teknolojiyle yazıldığı yazılmaz.
+ */
+import { SURUM, FIYAT_TR, FIYAT_TR_SAYI } from "./kapi-studyosu-veri.mjs";
+
+export const u = {
+  dil: "tr" as "tr" | "en",
+  yol: "/kapi-studyosu",
+  karsiYol: "/en/door-studio",
+  title: "Kapı Stüdyosu — Kapı Tasarım, Pafta, Kesim Listesi ve CNC Programı",
+  description:
+    "Kapı Stüdyosu: kasa, pervaz ve kanadı tasarlayın; pafta, kesim listesi, CNC kodu, metraj, maliyet ve müşteri teklifi tek tıkla çıksın. Kapı üreticileri için masaüstü program. 25.000 TL.",
+  semaAciklama:
+    "Kapı üreticileri için masaüstü tasarım ve üretim programı: kasa, pervaz, kanat tasarımı, A3 pafta, kesim listesi, CNC G-kodu, metraj, maliyet, teklif, broşür ve render.",
+  ana: "Ana sayfa",
+  anaUrl: "https://www.ufuksen.com/",
+  inLanguage: "tr-TR",
+  paraBirimi: "TRY",
+  fiyatSayi: FIYAT_TR_SAYI,
+  fiyat: FIYAT_TR,
+  surum: SURUM,
+
+  ustHero: "Kapı üreticileri için masaüstü program",
+  h1: 'Kapıyı bir kez çizin. <span class="t">Atölyenin bütün kâğıdı</span> kendiliğinden çıksın.',
+  heroGiris:
+    "Kasa, pervaz ve kanadı ölçüsüyle tasarlayın; pafta, kesim listesi, CNC kodu, metraj, maliyet ve müşteri teklifi aynı tasarımdan çıksın. Müşteriye üretilmemiş kapının fotoğraf gibi görüntüsünü gösterin.",
+  zincir: ["Ölçü", "3B kapı", "Pafta", "Kesim listesi", "CNC", "Teklif"],
+  btnDemo: "Demo iste",
+  btnAl: "Satın al",
+  btnFiyat: "Fiyatı gör",
+  heroAlt: "Kapı Stüdyosu render penceresi: ceviz kaplama kapı, duvar aplikleri ve saksıda bitki",
+  heroNot: "Programın render penceresinden alınmış görüntü.",
+  rozet: `${FIYAT_TR} · Windows`,
+
+  /* Çıktı hikâyesi: kaydırdıkça ekran değişir. [etiket, başlık, metin, görsel] */
+  cikUst: "Bir tasarım, bütün çıktılar",
+  cikBaslik: 'Ölçüyü değiştirin; <span class="t">pafta, liste ve teklif</span> birlikte değişsin',
+  cikGiris:
+    "Kapı Stüdyosu'nda her çıktı aynı modelden okunur. Kasa genişliğini 900'den 800'e indirdiğinizde kesim listesi, pafta, CNC kodu ve teklif ayrı ayrı düzeltilmez; hepsi o an yenilenir.",
+  cikislar: [
+    ["3B kapı", "Gerçek katı model, parça parça", "Kasa, pervaz, kanat, menteşe, kilit ve kol gerçek katı olarak kurulur. Patlatma kaydırıcısıyla kapıyı parçalarına ayırın, her parçanın ölçüsü sağda.", "ks-ekran-patlat"],
+    ["Pafta", "A3 teknik pafta, çizmeden", "Görünüş, ölçü zincirleri, büyütülmüş C / D detayları, kesitler, patlatılmış görünüş, parça çizimleri. PDF ya da DXF.", "ks-pafta-genel"],
+    ["Detay", "1:1 detay ve kesitler", "Kasa–kanat birleşimi, fitil yuvası, pervaz dili; etiketler birbirinin üstüne binmez.", "ks-pafta-detay"],
+    ["İskelet", "Kanadın içinde ne var?", "Seren (iç çerçeve) düzeni ve kanat iskelet paftası. Hazır seren düzenleriyle başlayın, ölçüsünü siz verin.", "ks-pafta-iskelet"],
+    ["Kesim", "Kesim listesi ve stok planı", "Çıta ve levha kesim planı, fire yüzdesiyle. Kesim listesi CSV olarak dışarı.", "ks-pafta-kesim"],
+    ["CNC", "Kanat yüzü için CNC kodu", "Kanal, V oyma, cep, boydan kesim ve delik. 19 takım, 10 hazır desen; çift kanatta ayna. G-kodu gerçek yaylarla (G2 / G3).", "ks-ekran-isleme"],
+    ["Metraj", "Metraj, donanım ve maliyet", "Çıta, levha, kenar bandı, fitil, boya yüzeyi, menteşe, kilit, kol ve işçilik; birim fiyatı yazın, tutar çıksın.", "ks-ekran-metraj"],
+    ["Teklif", "Müşteri teklifi PDF", "İskonto, montaj, nakliye, kapora, taksit ve teslim süresi. Kâr yüzdesini girin, müşteri yalnız satış fiyatını görsün.", "ks-ekran-teklif"],
+  ] as [string, string, string, string][],
+
+  /* Kaplama değiştirici */
+  kapUst: "Render",
+  kapBaslik: 'Bu kapı <span class="t">henüz üretilmedi.</span>',
+  kapGiris:
+    "Render penceresi tasarımın yanında açılır. Hazır sahneyi ve kaplamayı seçin, müşteriye kapının duvarda nasıl duracağını gösterin. Gerçek zamanlı ya da ışın izlemeli; PNG olarak kaydedin.",
+  kaplamalar: [
+    ["ceviz", "Ceviz · Lüks giriş"],
+    ["antrasit", "Antrasit lake · Koyu giriş"],
+    ["mese", "Meşe · Akşam güneşi"],
+  ] as [string, string][],
+  kapEtiket: "Kaplama seç",
+  kapNot: "Üç görüntü de programın render penceresinden; aynı kapı, farklı kaplama ve sahne.",
+
+  /* Rakamlar (README'de yazılı) */
+  sayilarEtiket: "Rakamlarla Kapı Stüdyosu",
+  sayilar: [
+    ["168", "kol modeli", "HOPPE (22) ve Häfele kataloğu (146), 3B olarak"],
+    ["19", "CNC takımı", "kanal, V oyma, cep, delik"],
+    ["38", "hazır dekor", "20 ahşap + 18 düz renk"],
+    ["7", "görünüm stili", "gölgeli, röntgen, el çizimi, teknik çizgi…"],
+    ["5", "broşür teması", "PNG 300 dpi ya da PDF"],
+    ["40–90 ms", "3B yenilenme", "ölçü değişince (0.9.1'den beri)"],
+  ] as [string, string, string][],
+
+  /* Kancalar — pazarlama oturumundan; her birinin arkasında gerçek özellik var. [kanca, rozet, metin] */
+  kancaUst: "Atölyede her gün yaşanan",
+  kancaBaslik: 'Tanıdık geldi mi? <span class="t">Program bunun için yapıldı.</span>',
+  kancalar: [
+    ["Şantiyeden liste geldi. Tek tek mi yazacaksın?", "Excel", "Şantiye listesini Excel'den içe alın. “KAPI ADETİ” sütununu tanır, “İPTAL” yazan satırları atlar; her kapı projeye kendi ölçüsüyle girer."],
+    ["Müşteri kârını görmesin.", "kâr %", "Kâr yüzdesini girin; teklif PDF'inde yalnız satış fiyatı görünür."],
+    ["Müşteri pervazı tavana kadar istedi.", "yüksek başlık", "Pervaz başlığı aynı yükseklikte, verilen yükseklikte ya da tavana kadar; kesim listesi ve pafta buna göre."],
+    ["Bobin mi alayım, plaka mı?", "yan yana", "Laminat ve membranda bobin ile plaka hesabı yan yana; hangisinin daha az fire verdiğini görün."],
+    ["Ölçü şantiyede yanlış alındı.", "3 nokta", "Şantiye ölçüsü: en ve boy üç noktadan, şakul ve terazi; program net kapı ölçüsünü çıkarır. A4 ölçü formu yazdırılır."],
+    ["Hangi kapı hangi aşamada?", "aşama", "Projede her kapının üretim aşaması ayrı tutulur; parça etiketleri Code 128 barkodla basılır."],
+    ["Müşteri katalog istiyor.", "broşür", "Firma logonuz, profiliniz, model sayfaları, kaplama kataloğu ve iletişim sayfasıyla broşür; 5 tema, 300 dpi PNG ya da PDF."],
+    ["Yangın kapısı mı soruyorlar?", "kapı sınıfı", "Yangın EI 30 / 60, ses Rw ve dış kapı sınıfı tasarımda işaretlenir. Program belge yerine geçmez; tasarımda neyin eksik olduğunu söyler."],
+  ] as [string, string, string][],
+
+  /* Özellik gezgini */
+  ozUst: "Bütün özellikler",
+  ozBaslik: "Kasadan teklife, atölyenin bütün işi",
+  ozNav: "Özellik bölümleri",
+  bolumler: [
+    {
+      id: "tasarim", ad: "Tasarım", baslik: "Kasa, pervaz ve kanat",
+      gorsel: "ks-ekran-profil",
+      maddeler: [
+        "<b>Profil çizim aracı:</b> kasa ve pervaz profilini serbest çizin; her köşede iç / dış pah ve yuvarlatma. Gerçek katı model olarak kurulur.",
+        "<b>L kasa:</b> piyasada en çok kullanılan 36 mm gövde, 47 mm lamba, fitil yuvası; 80 mm yüzlü, 33 mm dilli ayarlı pervaz. Genişlik 100–220 mm ya da “Duvara göre”; 45° gönye ya da düz birleşim.",
+        "<b>Kanat:</b> düz, çerçeveli, camlı (1–4 bölme, cam + çıta + conta), desenli. Kanat kalınlığı, kenar bandı, fitil.",
+        "<b>Seren:</b> iç çerçeve düzenleri, hazır seren kesitleri ve kanat iskelet paftası. 18+18 katlı kasa.",
+        "<b>Yüksek pervaz başlığı:</b> aynı yükseklik, verilen yükseklik ya da tavana kadar.",
+        "<b>Kütüphane ve favoriler:</b> hazır kapılar, kasa ve pervaz profilleri; kendi tasarımınızı kaydedin, kalple favoriye alın.",
+      ],
+    },
+    {
+      id: "acilim", ad: "Açılım ve donanım", baslik: "Her kapı tipi, gerçek donanım",
+      maddeler: [
+        "<b>Açılım:</b> menteşeli tek ve çift kanat, sürme (duvar önü ray ya da duvar içi kaset), pivot, katlanır, monoblok sürme.",
+        "<b>Menteşe:</b> yaprak, anuba, gizli; orta menteşe konumu. Menteşe ve kilit konumları paftada.",
+        "<b>Kilit:</b> DIN 18251 gömme kilit, karşılık ve dil delikleri.",
+        "<b>Kol kataloğu:</b> HOPPE (22 model) ve Häfele kataloğu (146 model); kol gerçek 3B katı olarak görünür, metraja, paftaya ve STEP'e girer.",
+        "<b>Menteşe / kilit marka kataloğu:</b> Simonswerk, Kale, Häfele, AGB. Veri sayfasında olmayan ölçüler “TİPİK” diye işaretlenir.",
+        "<b>Aksesuar:</b> kapı kapatıcı, stoper, süpürgelik, eşik / giyotin, vasistas, kapı dürbünü; aksesuar arşivi.",
+        "<b>Kapı sınıfı:</b> yangın EI 30 / 60, ses Rw, dış kapı. Program belge yerine geçmez.",
+      ],
+    },
+    {
+      id: "uretim", ad: "Üretim çıktıları", baslik: "Pafta, kesim, CNC ve etiket",
+      gorsel: "ks-pafta-kesim",
+      maddeler: [
+        "<b>A3 pafta (PDF / DXF):</b> görünüş, ölçü zincirleri, C / D detayları 1:1, kesitler, patlatılmış görünüş, parça çizimleri, kesim listesi, stok ve levha planı, maliyet.",
+        "<b>1:1 kanat detay paftası</b> ve kanat iskelet paftası.",
+        "<b>CNC G-kodu:</b> kanat yüzleri, menteşe / kilit / alt kenarlar, kasa dikmeleri; gerçek G2 / G3 yaylar.",
+        "<b>İşleme sekmesi:</b> çizgi, çoklu çizgi, dikdörtgen, daire, yay; kanal, V oyma, cep, boydan kesim, delik. 19 takım, 10 hazır desen; kanat ölçüsü değişince desen sığar, çift kanatta aynalanır.",
+        "<b>Parça etiketleri:</b> Code 128 barkod; A4 24 / 21'li ya da rulo.",
+        "<b>Dışa aktarma:</b> kesim listesi CSV, toplu malzeme listesi PDF / CSV, STEP.",
+      ],
+    },
+    {
+      id: "proje", ad: "Proje ve teklif", baslik: "Çok kapılı proje, teklif ve maliyet",
+      gorsel: "ks-ekran-teklif",
+      maddeler: [
+        "<b>Çok kapılı proje:</b> toplu metraj, stok planı, kesim CSV'si, birleşik pafta.",
+        "<b>Excel şantiye listesi:</b> “KAPI ADETİ” sütunu tanınır, “İPTAL” satırları atlanır.",
+        "<b>Şantiye ölçüsü:</b> üç noktadan en / boy, şakul ve terazi → net ölçü; A4 ölçü formu.",
+        "<b>Teklif PDF:</b> iskonto, montaj, nakliye, kapora, taksit, teslim tarihi; kâr yüzdesi gizli kalır.",
+        "<b>Maliyet:</b> kaplama türüne göre (boya, lake, membran, laminat, ahşap, ham); bobin ve plaka hesabı yan yana.",
+        "<b>Üretim aşaması:</b> her kapı için ayrı takip; teslim tutanağı ve servis kayıtları.",
+      ],
+    },
+    {
+      id: "sunum", ad: "Sunum", baslik: "Render, broşür ve görünüm",
+      gorsel: "ks-ekran-render",
+      maddeler: [
+        "<b>Render penceresi:</b> gerçek zamanlı ve ışın izleme; ışık, ortam, kaplama, kamera ve efekt ayarları; PNG.",
+        "<b>Hazır sahneler:</b> lüks giriş, koyu giriş, beyaz stüdyo, koyu stüdyo, gündüz, akşam güneşi, gece spot ışık.",
+        "<b>RAL renkleri</b> ve 38 hazır dekor (20 ahşap + 18 düz renk).",
+        "<b>Broşür / katalog:</b> firma logosu, profil, model sayfaları, sunum paftası, kaplama kataloğu, teknik sayfa, iletişim; 5 tema, 300 dpi PNG ya da PDF.",
+        "<b>7 görünüm stili:</b> gölgeli, katı, röntgen, el çizimi, tel kafes, beyaz model, teknik çizgi; duvarlı ya da duvarsız.",
+      ],
+    },
+    {
+      id: "rahat", ad: "Rahat çalışma", baslik: "İşiniz kaybolmaz",
+      maddeler: [
+        "<b>Otomatik kayıt:</b> her değişiklik kaydedilir; son çalışmalar listesi.",
+        "<b>.kapi dosyaları</b> çift tıkla açılır.",
+        "<b>Hızlı 3B:</b> parça önbelleği sayesinde ölçü değişince 3B 40–90 ms'de yenilenir.",
+        "<b>Uyarılar:</b> ölçü yönetmelikle ya da kendi içinde çelişirse sağ panelde sebebiyle yazılır.",
+        "<b>Türkçe ve İngilizce arayüz;</b> açık ve siyah tema.",
+      ],
+    },
+  ] as { id: string; ad: string; baslik: string; gorsel?: string; maddeler: string[] }[],
+
+  /* Fiyat */
+  fiyatUst: "Fiyat",
+  fiyatBaslik: "Bütün özellikler tek lisansta",
+  fiyatAd: "Kapı Stüdyosu · Masaüstü",
+  fiyatAlt: "Windows için masaüstü program",
+  fiyatMaddeler: [
+    "Tasarım, pafta, kesim listesi, CNC, metraj, teklif, broşür ve render",
+    "Çok kapılı proje ve Excel şantiye listesi",
+    "Türkçe ve İngilizce arayüz",
+    "Satın almadan önce 5 günlük demo: bütün özellikler açık",
+  ],
+  waBtn: "WhatsApp ile satın al",
+  waMesaj: "Merhaba, Kapı Stüdyosu satın almak istiyorum.",
+  demoBtn: "WhatsApp'tan demo iste",
+  demoMesaj: "Merhaba, Kapı Stüdyosu demosunu denemek istiyorum.",
+  demoNot: "Demo 5 gün çalışır, bütün özellikler açıktır; çalışırken internet bağlantısı ister.",
+
+  /* SSS */
+  sssUst: "Sık sorulanlar",
+  sssBaslik: "Aklınıza takılanlar",
+  sss: [
+    ["Kapı Stüdyosu kimin için?", "Kapı üreten atölyeler, fabrikalar ve iç kapı satan firmalar için. Kasa, pervaz ve kanadı tasarlayıp üretim çıktısını (pafta, kesim listesi, CNC kodu, etiket) ve satış çıktısını (teklif, broşür, render) aynı programdan alırsınız."],
+    ["Fiyatı ne kadar?", `Kapı Stüdyosu masaüstü programının fiyatı <b>${FIYAT_TR}</b>. Satın almak için WhatsApp'tan yazmanız yeterli.`],
+    ["Satın almadan deneyebilir miyim?", "Evet. Demo 5 gün çalışır ve 0.9.11 sürümünden beri bütün özellikleri açıktır; yalnız süresi sınırlıdır. Çalışırken internet bağlantısı ister. Demo için WhatsApp'tan yazın, kurulum dosyası size gönderilsin."],
+    ["Başka bir programa ihtiyaç var mı?", "Hayır. Kendi başına çalışan bir Windows programı; tasarım, pafta, CNC kodu, teklif ve render içinde. DXF, STEP, CSV ve PDF çıktısıyla diğer programlarınıza ve makinelerinize veri verir."],
+    ["CNC makinemde çalışır mı?", "Program kanat yüzleri, menteşe / kilit kenarları ve kasa dikmeleri için G-kodu yazar; freze çapı, devir, ilerleme, paso derinliği ve güvenli Z gibi ayarları siz girersiniz. Makinenize ilk kez göndermeden önce kodu kendi kontrol programınızda denemenizi öneririz."],
+    ["Kendi profillerimi kullanabilir miyim?", "Evet. Profil çizim aracıyla kasa ve pervaz profilinizi noktası noktasına çizer, köşelerine pah ya da yuvarlatma verirsiniz. Kütüphaneye kaydedip bütün işlerinizde kullanırsınız."],
+    ["Yangın kapısı belgesi veriyor mu?", "Hayır. Yangın EI 30 / 60, ses Rw ve dış kapı sınıfı tasarımda işaretlenir; program tasarımda neyin eksik kaldığını söyler ama test raporu ya da belge yerine geçmez."],
+  ] as [string, string][],
+
+  /* Son çağrı ve alt çubuk */
+  cagriBaslik: "Bir sonraki kapıyı Kapı Stüdyosu'nda çizin.",
+  cagriGiris: "5 günlük demo bütün özellikleriyle açık. WhatsApp'tan yazın, kurulum dosyası gönderilsin.",
+  cubukAl: "Satın al",
+  cubukDemo: "Demo",
+  galeriOnce: "Önceki",
+  galeriSonra: "Sonraki",
+  surumNot: `Sürüm ${SURUM}`,
+};

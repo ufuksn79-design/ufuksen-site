@@ -31,6 +31,7 @@ export const SAYFA_ESLEME: { tr: string; en: string }[] = [
   { tr: "/arama", en: "/en/search" },
   { tr: "/iletisim", en: "/en/contact" },
   { tr: "/edge-master", en: "/en/edge-master" },
+  { tr: "/kapi-studyosu", en: "/en/door-studio" },
   { tr: "/sketchup-en-iyi-pluginleri.html", en: "/sketchup-best-plugins.html" },
 ];
 

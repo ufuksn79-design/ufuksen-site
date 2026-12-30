@@ -27,3 +27,4 @@ site-yukle-staging-light.zip
 
 # Wrangler yerel durumu ve geçici derleme çıktısı — depoya girmez.
 .wrangler/
+_ham/
