@@ -298,7 +298,7 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
         <p class="sy__ust">{u.detayUst}</p>
         <ul>
           {u.sayilar.map(([s, e, a]) => (
-            <li><b>{s}</b><span>{e}</span><small>{a}</small></li>
+            <li><b class:list={[{ uzun: s.length > 4 }]}>{s}</b><span>{e}</span><small>{a}</small></li>
           ))}
         </ul>
       </div>
@@ -670,7 +670,7 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
 
   /* ================= 3. BUGÜN / SONRA (krem bant) ================= */
   .os { background: var(--krem); color: var(--murekkep); }
-  .os h2 { color: var(--murekkep); }
+  .ks .os h2 { color: var(--murekkep); }
   .os .ks-ust { color: #8a5a14; background: rgba(200, 137, 63, 0.14); border-color: rgba(138, 90, 20, 0.25); }
   .os :global(.t) { background: none; color: #b06f12; animation: none; -webkit-text-fill-color: currentColor; }
   .os__tablo { max-width: 1060px; margin: 0 auto; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px -40px rgba(60, 40, 10, 0.45); border: 1px solid rgba(60, 40, 10, 0.08); }
@@ -776,6 +776,8 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
   @media (min-width: 900px) { .sy ul { grid-template-columns: repeat(6, 1fr); } }
   .sy li { display: grid; gap: 0.15rem; align-content: start; }
   .sy b { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; color: #ffd77a; white-space: nowrap; }
+  .sy b.uzun { font-size: clamp(1.15rem, 0.9rem + 0.6vw, 1.5rem); padding-block: 0.25em; }
+  .sy li { min-width: 0; }
   .sy span { font-weight: 700; font-size: 0.92rem; }
   .sy small { color: var(--c-text-faint); font-size: 0.76rem; line-height: 1.4; }
 
