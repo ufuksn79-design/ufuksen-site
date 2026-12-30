@@ -42,6 +42,71 @@ export const u: typeof UTR = {
   serit: ["Frame", "Architrave", "Leaf", "L frame", "Inner frame", "Profile drawing", "A3 drawings", "DXF", "STEP", "Cutting list", "CNC G-code", "Barcode labels", "Quantities", "Cost", "Quote PDF", "Brochure", "Render", "RAL", "HOPPE", "Häfele", "Excel site list", "Site measurement"],
   rozet: `${FIYAT_EN} · Windows`,
 
+  sHeroUst: "Design & production software for door makers",
+  sH1: 'Let your client see the door <span class="t">before it is built</span> — and get the quote before leaving the table.',
+  sHeroGiris: "Enter the size, pick the finish. A photo-like render, the quote PDF, A3 shop drawings, the cutting list and CNC code all come from the same design. Sell with the door, not with paper.",
+  sBtnDemo: "Try free for 5 days",
+  sBtnFiyat: "See the price",
+  sGuven: ["Every feature unlocked in the 5-day demo", "English & Turkish interface", "Windows desktop software"],
+
+  kanitUst: "All from the program, all from one door",
+  kanitBaslik: 'One design. <span class="t">Six outputs.</span>',
+  kanitGiris: "None of the images below is a mock-up; all come straight from Door Studio's own screen. Click to enlarge.",
+  kanitlar: [
+    ["Render", "ks-render-antrasit"],
+    ["3D model", "ks-ekran-patlat"],
+    ["A3 drawing", "ks-pafta-genel"],
+    ["Cutting plan", "ks-pafta-kesim"],
+    ["CNC code", "ks-ekran-isleme"],
+    ["Quote PDF", "ks-ekran-teklif"],
+  ],
+  kapat: "Close",
+
+  osUst: "In the workshop today",
+  osBaslik: 'Don’t spend your craft on <span class="t">paperwork</span>',
+  osOnce: "Today",
+  osSonra: "With Door Studio",
+  os: [
+    ["Every size change means redrawing the shop drawing.", "Change the size; the A3 drawing updates itself. PDF or DXF."],
+    ["The cutting list lives in Excel; one wrong number wastes a frame.", "Cutting list and stock plan are read from the model, with waste percentage."],
+    ["CNC code is prepared in another program, by another person.", "CNC code for the leaf face comes from the same design, with true arcs (G2 / G3)."],
+    ["The quote goes out days later; meanwhile the client asks another shop.", "The quote PDF is ready with the design: discount, instalments, delivery time. Your margin stays hidden."],
+    ["The client tries to imagine the door from a catalogue.", "They see their own door in their own finish, like a photo."],
+    ["Doors from the site list are typed in one by one.", "Import the Excel list; each door enters the project with its own size."],
+  ],
+
+  senUst: "In the sales meeting",
+  senBaslik: 'Three steps to <span class="t">“OK, make this one”</span>',
+  adimlar: [
+    ["Enter the size", "Clear frame width, height and wall thickness; ready sizes in one click. Pick the door type and the 3D door builds part by part."],
+    ["Pick the finish with your client", "Walnut, anthracite or oak? In the render window your client sees the door on the wall and takes the image they like as a PNG."],
+    ["Give the quote", "A quote PDF with discount, installation, delivery, deposit, instalments and lead time. Your margin stays with you; the client only sees the selling price."],
+  ],
+
+  uretUst: "Back in the workshop",
+  uretBaslik: 'The production paperwork is <span class="t">already done</span>',
+  uretGiris: "Every workshop output comes from the same design you used in the sale; nobody retypes a size.",
+
+  detayUst: "No detail left out",
+
+  paketUst: "Included with the licence",
+  paketBaslik: 'What do you get for <span class="t">25,000 TRY?</span>',
+  paket: [
+    ["Sales", ["Photo-like render: real-time and ray-traced", "Quote PDF: discount, instalments, hidden margin", "Company brochure and catalogue: 5 themes, 300 dpi"]],
+    ["Design", ["8 door types: hinged, double, sliding, pivot, folding…", "Frame, architrave and leaf; draw your own profile", "168 handle models, RAL colours and 38 decors"]],
+    ["Production", ["A3 drawings: PDF or DXF", "Cutting list and stock plan with waste percentage", "CNC G-code and barcoded part labels"]],
+    ["Projects", ["Multi-door projects and combined drawings", "Import from an Excel site list", "Site measurement and production-stage tracking"]],
+  ],
+  riskBaslik: "Try first, then decide.",
+  riskMetin: "Every feature is unlocked in the 5-day demo. Draw your own door and see the outputs in your own workshop.",
+  hesapBaslik: "How much per door?",
+  hesapSoru: "How many doors do you make a year?",
+  hesapSonuc: "Licence cost per door",
+  hesapNot: "Yearly licence fee ÷ your doors per year.",
+
+  sCagriBaslik: "Let your next client sign after seeing their door.",
+  sCagriGiris: "The 5-day demo has every feature unlocked. Message on WhatsApp and the installer will be sent to you.",
+
   turUst: "Door types",
   turBaslik: 'Whatever door you make, <span class="t">the program has it</span>',
   turGiris: "Change the opening type with one click; frame, architrave, hardware, drawings, cutting list and quote rebuild for the new type automatically.",

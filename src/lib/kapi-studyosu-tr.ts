@@ -45,6 +45,73 @@ export const u = {
   serit: ["Kasa", "Pervaz", "Kanat", "L kasa", "Seren", "Profil çizimi", "A3 pafta", "DXF", "STEP", "Kesim listesi", "CNC G-kodu", "Barkodlu etiket", "Metraj", "Maliyet", "Teklif PDF", "Broşür", "Render", "RAL", "HOPPE", "Häfele", "Excel şantiye listesi", "Şantiye ölçüsü"],
   rozet: `${FIYAT_TR} · Windows`,
 
+  /* ===== Satış düzeni (31 Ara 2026, kullanıcı: "daha pazarlamaya yönelik ve daha etkili bir sayfa").
+     Sıra: kimlik / duygu → gerçek kanıt (programdan görüntü) → kazanç → teklif. Uydurma yorum, sayı, aciliyet yok. ===== */
+  sHeroUst: "Kapı üreticileri için tasarım ve üretim programı",
+  sH1: 'Müşteriniz kapıyı <span class="t">üretmeden önce</span> görsün. Teklifi masadan kalkmadan alsın.',
+  sHeroGiris: "Ölçüyü girin, kaplamayı seçin. Fotoğraf gibi render, teklif PDF'i, A3 pafta, kesim listesi ve CNC kodu aynı tasarımdan çıksın. Kâğıtla değil, kapıyla satın.",
+  sBtnDemo: "5 gün ücretsiz deneyin",
+  sBtnFiyat: "Fiyatı gör",
+  sGuven: ["5 günlük demoda bütün özellikler açık", "Türkçe arayüz", "Windows masaüstü programı"],
+
+  kanitUst: "Hepsi programdan, hepsi aynı kapıdan",
+  kanitBaslik: 'Bir tasarım. <span class="t">Altı çıktı.</span>',
+  kanitGiris: "Aşağıdaki görüntülerin hiçbiri çizim ya da maket değil; hepsi Kapı Stüdyosu'nun kendi ekranından. Büyütmek için tıklayın.",
+  kanitlar: [
+    ["Render", "ks-render-antrasit"],
+    ["3B model", "ks-ekran-patlat"],
+    ["A3 pafta", "ks-pafta-genel"],
+    ["Kesim planı", "ks-pafta-kesim"],
+    ["CNC kodu", "ks-ekran-isleme"],
+    ["Teklif PDF", "ks-ekran-teklif"],
+  ] as [string, string][],
+  kapat: "Kapat",
+
+  osUst: "Bugün atölyede",
+  osBaslik: 'Ustalığınız <span class="t">kâğıt işine</span> harcanmasın',
+  osOnce: "Bugün",
+  osSonra: "Kapı Stüdyosu ile",
+  os: [
+    ["Her ölçü değişikliğinde pafta baştan çiziliyor.", "Ölçüyü değiştirin; A3 pafta kendiliğinden yenilenir. PDF ya da DXF."],
+    ["Kesim listesi Excel'de; bir rakam kaçarsa kasa boşa kesilir.", "Kesim listesi ve stok planı modelden okunur, fire yüzdesiyle."],
+    ["CNC kodu ayrı programda, ayrı kişide hazırlanıyor.", "Kanat yüzünün CNC kodu aynı tasarımdan çıkar; gerçek yaylarla (G2 / G3)."],
+    ["Teklif günler sonra gidiyor; müşteri o arada başka atölyeye soruyor.", "Teklif PDF'i tasarımla birlikte hazır: iskonto, taksit, teslim süresi. Kârınız görünmez."],
+    ["Müşteri kapıyı katalogdan hayal etmeye çalışıyor.", "Kendi kapısını kendi kaplamasıyla, fotoğraf gibi görüyor."],
+    ["Şantiye listesindeki kapılar tek tek yazılıyor.", "Excel listesini içe alın; her kapı kendi ölçüsüyle projeye girer."],
+  ] as [string, string][],
+
+  senUst: "Satış görüşmesinde",
+  senBaslik: 'Üç adımda <span class="t">“tamam, bunu yapın”</span> dedirtin',
+  adimlar: [
+    ["Ölçüyü girin", "Kasa içi genişlik, yükseklik ve duvar kalınlığı; hazır ölçüler tek tıkla. Kapı türünü seçin, 3B kapı parça parça kurulsun."],
+    ["Kaplamayı müşteriyle seçin", "Ceviz mi, antrasit mi, meşe mi? Render penceresinde müşteriniz kapısını duvarda görür; beğendiği görüntüyü PNG olarak alır."],
+    ["Teklifi verin", "İskonto, montaj, nakliye, kapora, taksit ve teslim süresiyle teklif PDF'i. Kâr yüzdeniz sizde kalır, müşteri yalnız satış fiyatını görür."],
+  ] as [string, string][],
+
+  uretUst: "Atölyeye döndüğünüzde",
+  uretBaslik: 'Üretim kâğıdı <span class="t">çoktan hazır</span>',
+  uretGiris: "Satışta kullandığınız aynı tasarımdan atölyenin bütün çıktısı alınır; kimse ölçüyü yeniden yazmaz.",
+
+  detayUst: "Detayda da eksik yok",
+
+  paketUst: "Lisansla birlikte",
+  paketBaslik: '25.000 TL’ye <span class="t">neler alıyorsunuz?</span>',
+  paket: [
+    ["Satış", ["Fotoğraf gibi render: gerçek zamanlı ve ışın izleme", "Teklif PDF'i: iskonto, taksit, kâr gizli", "Firma broşürü ve katalog: 5 tema, 300 dpi"]],
+    ["Tasarım", ["8 kapı türü: menteşeli, çift kanat, sürme, pivot, katlanır…", "Kasa, pervaz ve kanat; kendi profilinizi çizin", "168 kol modeli, RAL renkleri ve 38 dekor"]],
+    ["Üretim", ["A3 pafta: PDF ya da DXF", "Kesim listesi ve stok planı, fire yüzdesiyle", "CNC G-kodu ve barkodlu parça etiketi"]],
+    ["Proje", ["Çok kapılı proje ve birleşik pafta", "Excel şantiye listesinden içe alma", "Şantiye ölçüsü ve üretim aşaması takibi"]],
+  ] as [string, string[]][],
+  riskBaslik: "Önce deneyin, sonra karar verin.",
+  riskMetin: "5 günlük demoda bütün özellikler açık. Kendi kapınızı çizin, çıktıları kendi atölyenizde görün.",
+  hesapBaslik: "Kapı başına ne kadar?",
+  hesapSoru: "Yılda kaç kapı üretiyorsunuz?",
+  hesapSonuc: "Kapı başına lisans bedeli",
+  hesapNot: "Yıllık lisans bedeli ÷ yıllık kapı sayınız.",
+
+  sCagriBaslik: "Bir sonraki müşteriniz kapısını görerek imza atsın.",
+  sCagriGiris: "5 günlük demo bütün özellikleriyle açık. WhatsApp'tan yazın, kurulum dosyası size gönderilsin.",
+
   /* Kapı türleri (kullanıcı, 30 Ara: "program içerisindeki kapı türlerini mutlaka gösterelim").
      Görseller programın render penceresinden (beyaz stüdyo). [ad, açıklama, görsel] */
   turUst: "Kapı türleri",
