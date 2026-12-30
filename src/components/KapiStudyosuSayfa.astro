@@ -102,6 +102,7 @@ const hero = img("ks-render-ceviz");
   alternateUrl={u.karsiYol}
 >
   <div class="ks" data-ks>
+    <span class="ks-ilerleme" aria-hidden="true"></span>
     <!-- ============ 1. GİRİŞ ============ -->
     <section class="ks-hero" data-hero>
       <div class="ks-hero__metin">
@@ -119,7 +120,17 @@ const hero = img("ks-render-ceviz");
         </div>
         <p class="ks-meta">{u.fiyat} · <span class="altin">{u.lisans}</span> · Windows · {u.surumNot}</p>
       </div>
-      <figure class="ks-hero__kapi">
+      <figure class="ks-hero__kapi" data-sahne-3b>
+        <span class="ks-sahne__hale" aria-hidden="true"></span>
+        <span class="ks-sahne__isik" aria-hidden="true"></span>
+        {u.yuzenler.map(([g, e], i) => (
+          <span class={`ks-yuzen ks-yuzen--${i}`} aria-hidden="true" style={`--d:${[1.4, 0.8, 1.1, 1.7][i]}`}>
+            <span class="ks-yuzen__ic">
+              <img src={`${M}/${g}-640.webp`} alt="" width="640" height={g.startsWith("ks-pafta") ? 452 : 400} loading="lazy" />
+              <b>{e}</b>
+            </span>
+          </span>
+        ))}
         <div class="ks-kapi" data-kapi>
           <div class="ks-kapi__pervaz">
             <div class="ks-kapi__bosluk">
@@ -140,15 +151,65 @@ const hero = img("ks-render-ceviz");
       </figure>
     </section>
 
+    <!-- Kayan şerit -->
+    <div class="ks-serit" aria-hidden="true">
+      <div class="ks-serit__iz">
+        {[0, 1].map(() => <ul>{u.serit.map((x) => <li>{x}</li>)}</ul>)}
+      </div>
+    </div>
+
     <!-- ============ 2. RAKAMLAR ============ -->
     <section class="ks-sayilar" aria-label={u.sayilarEtiket}>
       {u.sayilar.map(([s, e, a]) => (
         <div class="ks-sayi" data-r>
-          <b class:list={{ uzun: s.length > 4 }}>{s}</b>
+          <b class:list={{ uzun: s.length > 4 }} data-say={/^\d+$/.test(s) ? s : undefined}>{s}</b>
           <span>{e}</span>
           <small>{a}</small>
         </div>
       ))}
+    </section>
+
+    <!-- ============ KAPI TÜRLERİ ============ -->
+    <section class="ks-tur" id="kapi-turleri">
+      <header class="ks-bas" data-r>
+        <p class="ks-ust">{u.turUst}</p>
+        <h2 set:html={u.turBaslik} />
+        <p class="ks-giris">{u.turGiris}</p>
+      </header>
+      <ul class="ks-tur__izgara">
+        {u.turler.map(([a, m, g], i) => (
+          <li class="ks-turk" data-r style={`--g:${(i % 4) * 0.07}s`}>
+            <figure>
+              <img src={`${M}/${g}-720.webp`} srcset={`${M}/${g}-400.webp 400w, ${M}/${g}-720.webp 720w`} sizes="(min-width: 1100px) 260px, (min-width: 700px) 45vw, 92vw" width="720" height="764" alt={`${ad}: ${a}`} loading="lazy" />
+              <span class="ks-turk__no">{no(i)}</span>
+            </figure>
+            <div>
+              <h3>{a}</h3>
+              <p>{m}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- ============ ÖNEMLİ KAPI AYARLARI ============ -->
+    <section class="ks-ayar" id="kapi-ayarlari">
+      <header class="ks-bas ks-ayar__bas" data-r>
+        <p class="ks-ust">{u.ayarUst}</p>
+        <h2 set:html={u.ayarBaslik} />
+        <p class="ks-giris">{u.ayarGiris}</p>
+      </header>
+      <div class="ks-ayar__panel" data-r>
+        <div class="ks-ayar__cubuk" aria-hidden="true"><span></span><span></span><span></span><b>{ad}</b></div>
+        <dl>
+          {u.ayarlar.map(([b, a, s]) => (
+            <div class="ks-ayar__satir">
+              <dt><b>{b}</b><span>{a}</span></dt>
+              <dd>{s.map((x, j) => <span class:list={["ks-cip", { secili: j === 0 }]}>{x}</span>)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
 
     <!-- ============ 3. BİR TASARIM, BÜTÜN ÇIKTILAR ============ -->
@@ -261,6 +322,7 @@ const hero = img("ks-render-ceviz");
 
     <!-- ============ 7. FİYAT ============ -->
     <section class="ks-fiyat" id="fiyat">
+      <span class="ks-fiyat__hale" aria-hidden="true"></span>
       <div class="ks-fiyat__kart" data-r>
         <div class="ks-fiyat__sol">
           <p class="ks-ust">{u.fiyatUst}</p>
@@ -353,6 +415,51 @@ const hero = img("ks-render-ceviz");
       /* Açıkken kanat yana döner: tıklama bütün kapı boşluğundan alınır (kanat düğmesi klavye için) */
       kapi.addEventListener("click", () => { window.clearTimeout(t); ac(!kapi.classList.contains("acik")); });
     }
+
+    /* Sahne: fareyle derinlik (kartlar ve kapı farklı hızda kayar) */
+    const sahne3 = kok.querySelector<HTMLElement>("[data-sahne-3b]");
+    const heroEl = kok.querySelector<HTMLElement>("[data-hero]");
+    if (sahne3 && heroEl && !azHareket() && window.matchMedia("(pointer: fine)").matches) {
+      let r = 0;
+      const hareket = (e: PointerEvent) => {
+        cancelAnimationFrame(r);
+        r = requestAnimationFrame(() => {
+          const b = heroEl.getBoundingClientRect();
+          sahne3.style.setProperty("--mx", (((e.clientX - b.left) / b.width) * 2 - 1).toFixed(3));
+          sahne3.style.setProperty("--my", (((e.clientY - b.top) / b.height) * 2 - 1).toFixed(3));
+        });
+      };
+      heroEl.addEventListener("pointermove", hareket);
+      heroEl.addEventListener("pointerleave", () => { sahne3.style.setProperty("--mx", "0"); sahne3.style.setProperty("--my", "0"); });
+    }
+
+    /* Rakamlar sayarak artar */
+    const sayilar = kok.querySelectorAll<HTMLElement>("[data-say]");
+    if (sayilar.length && !azHareket() && "IntersectionObserver" in window) {
+      const io3 = new IntersectionObserver((g) => g.forEach((x) => {
+        if (!x.isIntersecting) return;
+        io3.unobserve(x.target);
+        const el = x.target as HTMLElement;
+        const hedef = Number(el.dataset.say);
+        const t0 = performance.now();
+        const adim = (t: number) => {
+          const p = Math.min(1, (t - t0) / 1400);
+          el.textContent = String(Math.round(hedef * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(adim);
+        };
+        requestAnimationFrame(adim);
+      }), { threshold: 0.6 });
+      sayilar.forEach((s) => { s.textContent = "0"; io3.observe(s); });
+    }
+
+    /* Kartlarda fareyi izleyen ışık */
+    kok.querySelectorAll<HTMLElement>(".ks-kart").forEach((k) => {
+      k.addEventListener("pointermove", (e) => {
+        const b = k.getBoundingClientRect();
+        k.style.setProperty("--x", `${e.clientX - b.left}px`);
+        k.style.setProperty("--y", `${e.clientY - b.top}px`);
+      });
+    });
 
     /* Çıktı hikâyesi: ekran ortasına en yakın kart seçilir (hızlı kaydırmada atlanmaz) */
     const sahne = kok.querySelector<HTMLElement>("[data-sahne]");
@@ -584,7 +691,7 @@ const hero = img("ks-render-ceviz");
   .ks-kapi__kol::before { content: ""; position: absolute; right: 6px; top: 4px; width: 48px; height: 7px; border-radius: 4px; background: linear-gradient(180deg, #f1d39d, #b8863f 60%, #8a6230); box-shadow: 0 3px 5px rgba(0, 0, 0, 0.55); }
   .ks-kapi__kol::after { content: ""; position: absolute; left: 4px; top: 30px; width: 7px; height: 12px; border-radius: 4px 4px 1px 1px; background: radial-gradient(circle at 50% 30%, #1a0f06 2px, transparent 2.5px), linear-gradient(#c99a55, #8a6230); }
   .ks-kapi__mentese { position: absolute; left: -3px; width: 7px; height: 7%; border-radius: 3px; background: linear-gradient(90deg, #8a6230, #e6c58c, #8a6230); }
-  .ks-hero__kapi figcaption { font-size: 0.78rem; color: var(--c-text-faint); margin-top: 0.7rem; text-align: center; }
+  .ks-hero__kapi figcaption { position: relative; z-index: 2; font-size: 0.78rem; color: var(--c-text-muted); margin-top: 1.4rem; text-align: center; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
   @media (min-width: 1000px) {
     .ks-hero { grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; min-height: min(86vh, 760px); }
   }
@@ -606,7 +713,7 @@ const hero = img("ks-render-ceviz");
     font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); letter-spacing: -0.01em; line-height: 1.05; font-family: Georgia, "Times New Roman", serif;
     background: linear-gradient(180deg, #f6dcaa, #c8893f 70%, #a06a2c); -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .ks-sayi b.uzun { font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem); white-space: nowrap; padding-block: 0.15em; }
+  .ks-sayi b.uzun { font-size: clamp(1.2rem, 0.9rem + 0.7vw, 1.5rem); white-space: nowrap; padding-block: 0.3em; }
   .ks-sayi span { font-weight: 650; }
   .ks-sayi small { color: var(--c-text-faint); font-size: 0.8rem; line-height: 1.4; }
   @media (min-width: 760px) { .ks-sayilar { grid-template-columns: repeat(3, 1fr); } }
@@ -729,7 +836,7 @@ const hero = img("ks-render-ceviz");
     display: grid; border-radius: 6px 6px 0 0; overflow: hidden; border: 16px solid #6a4220; border-bottom-width: 10px;
     border-image: linear-gradient(180deg, #8a5a2e, #5e3a1c) 1;
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 40px 80px -40px rgba(0, 0, 0, 0.9);
-    background: radial-gradient(80% 120% at 100% 0%, rgba(200, 137, 63, 0.16), transparent 60%), var(--c-surface, transparent);
+    background: radial-gradient(80% 120% at 100% 0%, rgba(200, 137, 63, 0.16), transparent 60%), #16110b;
   }
   .ks-fiyat__sol, .ks-fiyat__sag { padding: clamp(1.5rem, 1rem + 2vw, 2.8rem); }
   .ks-fiyat__sol ul { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
@@ -812,6 +919,157 @@ const hero = img("ks-render-ceviz");
     .ks-cubuk { bottom: 1.25rem; left: calc(50% + var(--rail-w) / 2); width: min(600px, calc(100vw - var(--rail-w) - 10rem)); transform: translate(-50%, 140%); }
     .ks-cubuk.acik { transform: translate(-50%, 0); }
   }
+
+
+
+  /* ================= KAPI TÜRLERİ ================= */
+  .ks-tur__izgara { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+  .ks-turk {
+    border-radius: 18px; overflow: hidden; border: 1px solid rgba(240, 185, 58, 0.16);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s, box-shadow 0.45s; transition-delay: var(--g, 0s);
+  }
+  .ks-turk:hover { transform: translateY(-6px); border-color: rgba(240, 185, 58, 0.5); box-shadow: 0 30px 60px -30px rgba(240, 185, 58, 0.35); transition-delay: 0s; }
+  .ks-turk figure { position: relative; margin: 0; overflow: hidden; background: #ecebe8; aspect-ratio: 720 / 764; }
+  .ks-turk img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .ks-turk:hover img { transform: scale(1.06); }
+  .ks-turk figure::after { content: ""; position: absolute; inset: auto 0 0; height: 35%; background: linear-gradient(transparent, rgba(0, 0, 0, 0.18)); }
+  .ks-turk__no {
+    position: absolute; top: 10px; left: 10px; z-index: 1; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+    padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(20, 14, 8, 0.78); color: #f0b93a; backdrop-filter: blur(6px);
+  }
+  .ks-turk > div { padding: 1rem 1.1rem 1.2rem; }
+  .ks-turk h3 { font-size: 1.02rem; margin: 0 0 0.35rem; }
+  .ks-turk p { margin: 0; font-size: 0.86rem; line-height: 1.55; color: var(--c-text-muted); }
+  @media (min-width: 1100px) { .ks-tur__izgara { grid-template-columns: repeat(4, 1fr); gap: 1.2rem; } }
+  @media (max-width: 420px) { .ks-turk > div { padding: 0.8rem; } .ks-turk p { font-size: 0.8rem; } }
+
+  /* ================= ÖNEMLİ AYARLAR ================= */
+  .ks-ayar { display: grid; gap: 2rem; }
+  .ks-ayar__panel {
+    border-radius: 20px; overflow: hidden; border: 1px solid rgba(240, 185, 58, 0.22);
+    background: linear-gradient(180deg, rgba(36, 26, 15, 0.9), rgba(20, 15, 10, 0.95));
+    box-shadow: 0 40px 90px -45px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .ks-ayar__cubuk { display: flex; align-items: center; gap: 6px; padding: 0.7rem 1rem; border-bottom: 1px solid rgba(240, 185, 58, 0.14); background: rgba(0, 0, 0, 0.25); }
+  .ks-ayar__cubuk span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 220, 170, 0.25); }
+  .ks-ayar__cubuk b { margin-left: 0.6rem; font-family: var(--font-mono); font-size: 0.75rem; color: #f0b93a; font-weight: 600; }
+  .ks-ayar dl { margin: 0; }
+  .ks-ayar__satir { display: grid; gap: 0.7rem; padding: 1rem 1.2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: background 0.25s; }
+  .ks-ayar__satir:last-child { border-bottom: 0; }
+  .ks-ayar__satir:hover { background: rgba(240, 185, 58, 0.05); }
+  .ks-ayar dt { display: grid; gap: 0.15rem; }
+  .ks-ayar dt b { font-size: 0.98rem; }
+  .ks-ayar dt span { font-size: 0.82rem; color: var(--c-text-faint); line-height: 1.45; }
+  .ks-ayar dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-content: start; }
+  .ks-cip { font-size: 0.78rem; padding: 0.3rem 0.65rem; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--c-text-muted); white-space: nowrap; }
+  .ks-cip.secili { background: linear-gradient(180deg, #ffd77a, #e9a52c); border-color: transparent; color: #241505; font-weight: 700; }
+  @media (min-width: 760px) { .ks-ayar__satir { grid-template-columns: minmax(200px, 0.8fr) 1.4fr; gap: 1.5rem; align-items: center; } }
+  @media (min-width: 1100px) {
+    .ks-ayar { grid-template-columns: 0.75fr 1.25fr; gap: 3.5rem; align-items: start; }
+    .ks-ayar__bas { position: sticky; top: 2rem; }
+  }
+
+  /* ================= MODERN KATMAN (30 Ara: "daha modern ve etkileyici") ================= */
+  .ks :global(.t) {
+    background: linear-gradient(100deg, #f7c45a 0%, #ffdc8a 25%, #e9a52c 50%, #ffd77a 75%, #f0b93a 100%);
+    background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: ks-parilti 7s ease-in-out infinite;
+  }
+  @keyframes ks-parilti { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .ks-h1 { font-size: clamp(2.3rem, 1.2rem + 4.2vw, 4.6rem); line-height: 1.02; letter-spacing: -0.04em; }
+  .ks h2 { letter-spacing: -0.03em; }
+  .ks-ust { padding: 0.35rem 0.8rem; border-radius: 999px; background: rgba(240, 185, 58, 0.08); border: 1px solid rgba(240, 185, 58, 0.22); backdrop-filter: blur(6px); }
+
+  .ks-btn--ana { position: relative; overflow: hidden; }
+  .ks-btn--ana::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); transition: left 0.7s ease;
+  }
+  .ks-btn--ana:hover::after { left: 130%; }
+
+  /* İlerleme çubuğu */
+  .ks-ilerleme { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: var(--z-nav); transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #c98a1c, #ffe39a, #f0b93a); box-shadow: 0 0 12px rgba(240, 185, 58, 0.7); pointer-events: none; display: none; }
+  @supports (animation-timeline: scroll()) {
+    .ks-ilerleme { display: block; animation: ks-ilerle linear both; animation-timeline: scroll(root); }
+    @keyframes ks-ilerle { to { transform: scaleX(1); } }
+  }
+
+  /* Sahne: hale, ışık, süzülen kartlar, fareyle derinlik */
+  .ks-hero__kapi { position: relative; padding: 2rem 0 1rem; --mx: 0; --my: 0; }
+  .ks-kapi { position: relative; z-index: 2; transform: rotateY(calc(var(--mx) * 5deg)) rotateX(calc(var(--my) * -3deg)); transition: transform 0.4s ease-out; transform-style: preserve-3d; }
+  .ks-sahne__hale {
+    position: absolute; z-index: 0; left: 50%; top: 45%; width: 120%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(0.6);
+    background: radial-gradient(circle, rgba(240, 185, 58, 0.35), rgba(200, 137, 63, 0.12) 40%, transparent 68%);
+    opacity: 0.4; transition: transform 1.6s ease, opacity 1.6s ease; pointer-events: none;
+  }
+  .ks-hero__kapi:has(.ks-kapi.acik) .ks-sahne__hale { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  .ks-sahne__isik {
+    position: absolute; z-index: 1; left: 50%; bottom: -1.2rem; width: min(78%, 380px); height: 80px; transform: translateX(-50%) scaleY(0.2);
+    transform-origin: 50% 0; clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+    background: linear-gradient(180deg, rgba(255, 228, 170, 0.55), rgba(255, 210, 140, 0.08) 75%, transparent); filter: blur(6px);
+    opacity: 0; transition: transform 1.4s ease 0.3s, opacity 1.4s ease 0.3s; pointer-events: none;
+  }
+  .ks-hero__kapi:has(.ks-kapi.acik) .ks-sahne__isik { transform: translateX(-50%) scaleY(1); opacity: 1; }
+  .ks:not([data-js]) .ks-sahne__isik { transform: translateX(-50%); opacity: 1; }
+
+  .ks-yuzen { position: absolute; z-index: 3; width: clamp(120px, 11vw, 168px); transform: translate3d(calc(var(--mx) * var(--d) * 18px), calc(var(--my) * var(--d) * 14px), 0); transition: transform 0.5s ease-out; pointer-events: none; }
+  .ks-yuzen__ic {
+    display: block; padding: 6px 6px 8px; border-radius: 14px;
+    background: rgba(24, 18, 12, 0.62); border: 1px solid rgba(255, 220, 170, 0.22); backdrop-filter: blur(12px);
+    box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .ks-yuzen img { display: block; width: 100%; height: auto; border-radius: 9px; background: #fff; }
+  .ks-yuzen b { display: flex; align-items: center; gap: 0.4rem; font-size: 0.74rem; font-weight: 650; margin: 0.45rem 0.25rem 0; color: var(--c-text); white-space: nowrap; }
+  .ks-yuzen b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f0b93a; box-shadow: 0 0 8px #f0b93a; }
+  .ks-yuzen--0 { left: -4%; top: 6%; }
+  .ks-yuzen--1 { left: -9%; top: 58%; }
+  .ks-yuzen--2 { right: 0; top: 2%; }
+  .ks-yuzen--3 { right: 1%; top: 54%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ks-yuzen__ic { animation: ks-suzul 6s ease-in-out infinite; }
+    .ks-yuzen--1 .ks-yuzen__ic { animation-delay: -1.5s; }
+    .ks-yuzen--2 .ks-yuzen__ic { animation-delay: -3s; }
+    .ks-yuzen--3 .ks-yuzen__ic { animation-delay: -4.5s; }
+    .ks[data-js] .ks-yuzen { opacity: 0; animation: ks-gir 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; animation-delay: calc(1.1s + var(--d) * 0.25s); }
+  }
+  @keyframes ks-suzul { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+  @keyframes ks-gir { from { opacity: 0; translate: 0 24px; scale: 0.92; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  @media (max-width: 999px) {
+    .ks-yuzen { width: 108px; }
+    .ks-yuzen--0 { left: 0; top: 4%; } .ks-yuzen--2 { right: 0; top: 0; }
+    .ks-yuzen--1 { left: 0; top: 62%; } .ks-yuzen--3 { right: 0; top: 58%; }
+  }
+  @media (max-width: 520px) { .ks-yuzen--1, .ks-yuzen--3 { display: none; } .ks-yuzen { width: 96px; } }
+  @media (min-width: 1000px) { .ks-kapi { width: min(100%, 330px); } }
+
+  /* Kayan şerit */
+  .ks-serit {
+    margin: 0.5rem 0 3rem; overflow: hidden; padding: 0.9rem 0; border-block: 1px solid rgba(240, 185, 58, 0.16);
+    background: linear-gradient(90deg, rgba(240, 185, 58, 0.04), rgba(240, 185, 58, 0.09), rgba(240, 185, 58, 0.04));
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .ks-serit__iz { display: flex; width: max-content; }
+  .ks-serit ul { display: flex; gap: 2.4rem; margin: 0; padding: 0 1.2rem; list-style: none; }
+  .ks-serit li { font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem); font-weight: 650; letter-spacing: -0.01em; color: var(--c-text-muted); white-space: nowrap; display: flex; align-items: center; gap: 2.4rem; }
+  .ks-serit li::after { content: "✦"; font-size: 0.7em; color: #f0b93a; }
+  @media (prefers-reduced-motion: no-preference) { .ks-serit__iz { animation: ks-kay 55s linear infinite; } .ks-serit:hover .ks-serit__iz { animation-play-state: paused; } }
+  @keyframes ks-kay { to { transform: translateX(-50%); } }
+
+  /* Kartlarda ışık */
+  .ks-kart { background-image: radial-gradient(260px circle at var(--x, -300px) var(--y, -300px), rgba(240, 185, 58, 0.16), transparent 65%), linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 6%, transparent 94%, rgba(0, 0, 0, 0.3)), repeating-linear-gradient(90deg, rgba(255, 230, 190, 0.025) 0 2px, transparent 2px 7px, rgba(0, 0, 0, 0.05) 7px 9px, transparent 9px 15px), linear-gradient(180deg, #33210f, #24170b); }
+
+  /* Fiyat: dönen altın hale */
+  @property --aci { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .ks-fiyat { position: relative; }
+  .ks-fiyat__kart { position: relative; z-index: 1; }
+  .ks-fiyat__hale {
+    position: absolute; z-index: 0; inset: 18% 10%; border-radius: 40px; pointer-events: none;
+    background: conic-gradient(from var(--aci), transparent 0 10%, #f0b93a 20%, transparent 35% 60%, #c8893f 72%, transparent 85%);
+    filter: blur(50px); opacity: 0.5; inset: 6% 4%;
+  }
+  @media (prefers-reduced-motion: no-preference) { .ks-fiyat__hale { animation: ks-don 9s linear infinite; } }
+  @keyframes ks-don { to { --aci: 360deg; } }
 
   @media (prefers-reduced-motion: reduce) {
     .ks *, .ks *::before, .ks *::after { animation: none !important; transition-duration: 0.01ms !important; }

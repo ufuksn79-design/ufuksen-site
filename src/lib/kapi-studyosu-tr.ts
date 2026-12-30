@@ -41,7 +41,43 @@ export const u = {
   heroNot: "Programın render penceresinden alınmış görüntü.",
   kapiAc: "Kapıyı aç ya da kapat",
   kapiIpucu: "Kapıya tıklayın: açılır, kapanır.",
+  yuzenler: [["ks-pafta-genel", "A3 pafta"], ["ks-ekran-isleme", "CNC G-kodu"], ["ks-pafta-kesim", "Kesim planı"], ["ks-ekran-teklif", "Teklif PDF"]] as [string, string][],
+  serit: ["Kasa", "Pervaz", "Kanat", "L kasa", "Seren", "Profil çizimi", "A3 pafta", "DXF", "STEP", "Kesim listesi", "CNC G-kodu", "Barkodlu etiket", "Metraj", "Maliyet", "Teklif PDF", "Broşür", "Render", "RAL", "HOPPE", "Häfele", "Excel şantiye listesi", "Şantiye ölçüsü"],
   rozet: `${FIYAT_TR} · Windows`,
+
+  /* Kapı türleri (kullanıcı, 30 Ara: "program içerisindeki kapı türlerini mutlaka gösterelim").
+     Görseller programın render penceresinden (beyaz stüdyo). [ad, açıklama, görsel] */
+  turUst: "Kapı türleri",
+  turBaslik: 'Hangi kapıyı yapıyorsanız, <span class="t">programda karşılığı var</span>',
+  turGiris: "Açılım türünü tek tıkla değiştirin; kasa, pervaz, donanım, pafta, kesim listesi ve teklif yeni türe göre kendiliğinden kurulur.",
+  turler: [
+    ["Menteşeli tek kanat", "En çok yapılan iç kapı. Sola ya da sağa açılır; menteşe tipi yaprak, anuba ya da gizli.", "ks-tur-tek"],
+    ["Çift kanat", "Geniş geçişler için iki kanat; tek tıkla tek kanattan çifte geçilir.", "ks-tur-cift"],
+    ["Sürme · duvar önü", "Kanat duvarın önündeki rayda kayar. Duvar içi (kaset) seçeneği de var.", "ks-tur-surme"],
+    ["Monoblok sürme", "Kutulu sürme: ray, kanadın üstündeki kutunun içinde kalır.", "ks-tur-monoblok"],
+    ["Pivot", "Kanat yandaki menteşeler yerine bir eksen üzerinde döner.", "ks-tur-pivot"],
+    ["Katlanır", "Kanat katlanarak açılır; dar geçişlerde yer kazandırır.", "ks-tur-katlanir"],
+    ["Camlı kanat", "Cam türü şeffaf, buzlu, temperli, lamine ya da füme.", "ks-tur-camli"],
+    ["Panelli / işlemeli", "Kemerli panel, kareler, derz, göbek + kordon… hazır desenler ya da kendi çiziminiz, CNC koduyla.", "ks-tur-panelli"],
+  ] as [string, string, string][],
+
+  /* Önemli kapı ayarları — programın sol panelindeki başlıklar ve düğmeler (0.9.11). [başlık, açıklama, seçenekler] */
+  ayarUst: "Önemli kapı ayarları",
+  ayarBaslik: 'Atölyenin sorduğu her ölçü <span class="t">tek panelde</span>',
+  ayarGiris: "Sol paneldeki her ayar modeli, paftayı, kesim listesini ve teklifi aynı anda değiştirir. Aşağıdaki seçenekler programdaki düğme ve listelerden alındı.",
+  ayarlar: [
+    ["Ölçüler", "Kasa içi genişlik ve yükseklik, duvar kalınlığı; hazır ölçüler tek tıkla.", ["700", "800", "900", "1000", "2000", "2100", "2200 mm"]],
+    ["Şantiye ölçüsü", "Kaba açıklık üç yükseklikte ve üç yerde ölçülür, şakül ve terazi sapması yazılır; kasa en dar yere göre seçilir.", ["Alt / orta / üst", "Sol / orta / sağ", "Şakül + terazi", "Ölçüleri kapıya uygula"]],
+    ["Açılım", "Kapı türü, kanat sayısı ve açılış yönü.", ["Menteşeli", "Sürme", "Pivot", "Katlanır", "Tek kanat", "Çift kanat", "Sola / sağa açılır"]],
+    ["Kasa", "Hazır ya da kendi çizdiğiniz profil, köşe birleşimi; piyasada en çok kullanılan L kasa.", ["Lambalı 42×100", "Düz 42×100", "Geniş 55×140", "Profili çiz", "Gönye (45°)", "Düz birleşim", "L kasa"]],
+    ["Pervaz", "Hangi yüzde pervaz olacağı, genişliği ve başlığın yüksekliği.", ["İki yüz", "İç", "Dış", "Yok", "60–150 mm", "Yüksek başlık", "Tavana kadar"]],
+    ["Kanat", "Kalınlık, kenar işlemi, kanat yapısı ve iç dolgu.", ["40 / 44 / 50 mm", "Keskin", "Pah", "Yuvarlat", "Masif", "Çerçeveli + levha", "Camlı kanat", "Kâğıt petek / okal / XPS"]],
+    ["Eşik ve vasistas", "Kapının altı ve üstü.", ["Eşik", "Alt fitil (giyotin)", "Vasistas (üstte sabit cam)"]],
+    ["Donanım", "Menteşe, kilit ve kol; föy ölçüleriyle katalogdan.", ["Yaprak / anuba / gizli menteşe", "Gömme kilit 55/72", "Karşılık delikleri", "168 kol modeli"]],
+    ["Kapı sınıfı", "Gerekler birlikte seçilebilir; hiçbiri seçili değilse iç kapıdır.", ["Yangın", "Ses yalıtımlı", "Dış kapı", "Bina / daire girişi", "Kaçış yolu kapısı"]],
+    ["Kaplama ve renk", "Kanat, kasa ve pervaz için ayrı ayrı kaplama; RAL renkleri ve hazır dekorlar.", ["Boya", "Lake", "Membran (PVC)", "Laminat", "Doğal ahşap", "RAL", "38 dekor"]],
+    ["Aksesuarlar", "Kapıyla birlikte tasarıma eklenir.", ["Kapı kapatıcı", "Stoper", "Kapı dürbünü", "Süpürgelik"]],
+  ] as [string, string, string[]][],
 
   /* Çıktı hikâyesi: kaydırdıkça ekran değişir. [etiket, başlık, metin, görsel] */
   cikUst: "Bir tasarım, bütün çıktılar",
