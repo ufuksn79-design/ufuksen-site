@@ -1,4 +1,5 @@
 ---
+import KsVideo from "./KsVideo.astro";
 /**
  * Kapı Stüdyosu tanıtım sayfası — TR ve EN ortak düzen.
  *
@@ -45,6 +46,8 @@ const ad = u.dil === "tr" ? "Kapı Stüdyosu" : "Door Studio";
 const birim = u.dil === "tr" ? "TL" : "TRY";
 const sayiBic = new Intl.NumberFormat(u.dil === "tr" ? "tr-TR" : "en-US");
 const VARSAYILAN_KAPI = 300;
+const kapiBasi = u.sKapiBasi.replace("{n}", sayiBic.format(VARSAYILAN_KAPI)).replace("{x}", `${sayiBic.format(Math.round(u.fiyatSayi / VARSAYILAN_KAPI))} ${birim}`);
+const VID = { bu: "bu-kapi-uretilmedi", olcu: "olcu-degisti", liste: "60-kapi-tek-liste", sattin: "sattin-kazandin-mi", bobin: "bobin-mi-plaka-mi" } as const;
 
 const site = "https://www.ufuksen.com";
 const TAM = `${site}${u.yol}`;
@@ -123,6 +126,7 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
           <a class="ks-btn ks-btn--ikinci ks-btn--buyuk" href="#fiyat">{u.sBtnFiyat} · {u.fiyat}</a>
         </div>
         <p class="h__lisans">{u.fiyat} · <span class="altin">{u.lisans}</span> · {u.surumNot}</p>
+        <p class="h__kapibasi">{kapiBasi} <a href="#fiyat">{u.sKapiBasiLink}</a></p>
         <ul class="h__guven">
           {u.sGuven.map((g) => <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" set:html={TIK} />{g}</li>)}
         </ul>
@@ -239,6 +243,12 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
           })}
         </div>
       </div>
+      <div class="ks-vsira">
+        <p class="ks-vsira__ust">{u.vsUst}</p>
+        <div class="ks-vsira__kartlar">
+          {(["bu", "sattin"] as const).map((k) => <KsVideo ad={VID[k]} baslik={u.videolar[k][0]} alt={u.videolar[k][1]} etiket={u.vidEtiket} oynat={u.vidOynat} dilNot={u.vidDilNot} />)}
+        </div>
+      </div>
     </section>
 
     <!-- ============ 5. ATÖLYEYE DÖNÜNCE ============ -->
@@ -269,6 +279,68 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
             </article>
           );
         })}
+      </div>
+      <div class="ks-vsira">
+        <p class="ks-vsira__ust">{u.vsUst}</p>
+        <div class="ks-vsira__kartlar">
+          {(["olcu", "liste"] as const).map((k) => <KsVideo ad={VID[k]} baslik={u.videolar[k][0]} alt={u.videolar[k][1]} etiket={u.vidEtiket} oynat={u.vidOynat} dilNot={u.vidDilNot} />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LAMİNAT: BOBİN Mİ, PLAKA MI? (ücretsiz mini hesap) ============ -->
+    <section class="lh" id={u.lhId}>
+      <header class="ks-bas" data-r>
+        <p class="ks-ust">{u.lhUst}</p>
+        <h2 set:html={u.lhBaslik} />
+        <p class="ks-giris">{u.lhGiris}</p>
+      </header>
+      <div class="lh__duzen">
+        <form class="lh__form" data-lh data-dil={u.dil === "tr" ? "tr-TR" : "en-US"} data-birim={birim} data-m={u.lhMetre} data-rulo={u.lhRulo} data-plaka={u.lhPlakaAdet} data-fire={u.lhFire} data-ucuz={u.lhUcuz} data-fark={u.lhFark} data-esit={u.lhEsit} data-sigmadi={u.lhSigmadi} data-parca={u.lhParca} onsubmit="return false">
+          <fieldset>
+            <legend>{u.lhKapi}</legend>
+            <label><span>{u.lhAdet}</span><input name="adet" type="number" inputmode="numeric" min="1" max="5000" step="1" value="20" /></label>
+            <label><span>{u.lhGen}</span><input name="gen" type="number" inputmode="numeric" min="300" max="3000" step="1" value="900" /></label>
+            <label><span>{u.lhYuk}</span><input name="yuk" type="number" inputmode="numeric" min="500" max="4000" step="1" value="2100" /></label>
+            <div class="lh__kasa" role="radiogroup" aria-label={u.lhKasa}>
+              <span>{u.lhKasa}</span>
+              <label class="lh__secim"><input type="radio" name="kasa" value="L" checked /><i>{u.lhKasaL}</i></label>
+              <label class="lh__secim"><input type="radio" name="kasa" value="duz" /><i>{u.lhKasaD}</i></label>
+            </div>
+          </fieldset>
+          <div class="lh__iki">
+            <fieldset>
+              <legend>{u.lhBobin}</legend>
+              <label><span>{u.lhEn}</span><input name="ben" type="number" inputmode="numeric" min="100" step="1" value="1300" /></label>
+              <label><span>{u.lhBoyM}</span><input name="bboy" type="number" inputmode="decimal" min="0" step="any" value="50" /></label>
+              <label><span>{u.lhPay}</span><input name="bpay" type="number" inputmode="numeric" min="0" max="100" step="any" value="10" /></label>
+              <label><span>{u.lhFiyatM}</span><input name="bfiyat" type="number" inputmode="decimal" min="0" step="any" value="390" /></label>
+            </fieldset>
+            <fieldset>
+              <legend>{u.lhPlaka}</legend>
+              <label><span>{u.lhEn}</span><input name="pen" type="number" inputmode="numeric" min="100" step="1" value="1220" /></label>
+              <label><span>{u.lhBoyMm}</span><input name="pboy" type="number" inputmode="numeric" min="100" step="1" value="2440" /></label>
+              <label><span>{u.lhPay}</span><input name="ppay" type="number" inputmode="numeric" min="0" max="100" step="any" value="10" /></label>
+              <label><span>{u.lhFiyatP}</span><input name="pfiyat" type="number" inputmode="decimal" min="0" step="any" value="893" /></label>
+            </fieldset>
+          </div>
+          <p class="lh__ornek">{u.lhOrnek}</p>
+        </form>
+        <div class="lh__sonuc" aria-live="polite">
+          <div class="lh__kartlar">
+            <div class="lh__k" data-lh-yol="bobin"><p class="lh__kad">{u.lhBobin}</p><p class="lh__tutar" data-lh-tutar>—</p><p class="lh__miktar" data-lh-miktar></p><p class="lh__fire" data-lh-fire></p></div>
+            <div class="lh__k" data-lh-yol="plaka"><p class="lh__kad">{u.lhPlaka}</p><p class="lh__tutar" data-lh-tutar>—</p><p class="lh__miktar" data-lh-miktar></p><p class="lh__fire" data-lh-fire></p></div>
+          </div>
+          <p class="lh__karar" data-lh-karar></p>
+          <p class="lh__parca" data-lh-parca></p>
+          <a class="ks-btn ks-btn--ana ks-btn--tam ks-btn--buyuk" href={WA_DEMO} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={WA_IKON} />{u.lhBtn}
+          </a>
+          <p class="lh__varsay">{u.lhVarsay}</p>
+        </div>
+        <div class="lh__video">
+          <KsVideo ad={VID.bobin} baslik={u.videolar.bobin[0]} alt={u.videolar.bobin[1]} etiket={u.vidEtiket} oynat={u.vidOynat} dilNot={u.vidDilNot} />
+        </div>
       </div>
     </section>
 
@@ -311,7 +383,9 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
         <h2 set:html={u.ayarBaslik} />
         <p class="ks-giris">{u.ayarGiris}</p>
       </header>
-      <div class="ks-ayar__panel" data-r>
+      <details class="ks-ac">
+        <summary><span class="ks-ac__ac">{u.ayarAc.replace("{n}", String(u.ayarlar.length))}</span><span class="ks-ac__kapa">{u.ayarKapa}</span></summary>
+      <div class="ks-ayar__panel">
         <div class="ks-ayar__cubuk" aria-hidden="true"><span></span><span></span><span></span><b>{ad}</b></div>
         <dl>
           {u.ayarlar.map(([b, a, s]) => (
@@ -322,6 +396,7 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
           ))}
         </dl>
       </div>
+      </details>
     </section>
 
     <!-- ============ 7. PAKET + FİYAT ============ -->
@@ -350,10 +425,12 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
           <p class="fy__tutar">{u.fiyat}</p>
           <p class="fy__lisans altin">{u.lisans}</p>
           <p class="fy__alt">{u.fiyatAlt} · {u.surumNot}</p>
-          <a class="ks-btn ks-btn--ana ks-btn--tam ks-btn--buyuk" href={WA_AL} target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={WA_IKON} />{u.waBtn}
+          <a class="ks-btn ks-btn--ana ks-btn--tam ks-btn--buyuk" href={WA_DEMO} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={WA_IKON} />{u.sBtnDemo}
           </a>
-          <a class="ks-btn ks-btn--ikinci ks-btn--tam" href={WA_DEMO} target="_blank" rel="noopener">{u.demoBtn}</a>
+          <a class="ks-btn ks-btn--ikinci ks-btn--tam" href={WA_AL} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" set:html={WA_IKON} />{u.waBtn}
+          </a>
           <p class="fy__not">{u.demoNot}</p>
 
           <div class="hs" data-hesap data-fiyat={u.fiyatSayi} data-dil={u.dil === "tr" ? "tr-TR" : "en-US"} data-birim={birim}>
@@ -375,6 +452,8 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
         <p class="ks-ust">{u.ozUst}</p>
         <h2>{u.ozBaslik}</h2>
       </header>
+      <details class="ks-ac">
+        <summary><span class="ks-ac__ac">{u.ozAc.replace("{n}", String(u.bolumler.length))}</span><span class="ks-ac__kapa">{u.ozKapa}</span></summary>
       <div class="ks-oz__sekmeler" role="tablist" aria-label={u.ozNav} hidden data-tab-cubuk>
         {u.bolumler.map((b, i) => (
           <button type="button" role="tab" id={`sekme-${b.id}`} aria-controls={`oz-${b.id}`} aria-selected={i === 0 ? "true" : "false"} data-tab={`oz-${b.id}`}>{b.ad}</button>
@@ -399,6 +478,7 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
           );
         })}
       </div>
+      </details>
     </section>
 
     <!-- ============ 9. SSS ============ -->
@@ -437,8 +517,8 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
     <div class="ks-cubuk" data-cubuk aria-hidden="true">
       <div class="ks-cubuk__ic">
         <p><b>{ad}</b><span>{u.fiyat} · <span class="altin">{u.lisans}</span></span></p>
-        <a class="ks-btn ks-btn--ikinci" href={WA_DEMO} target="_blank" rel="noopener" tabindex="-1">{u.cubukDemo}</a>
-        <a class="ks-btn ks-btn--ana" href={WA_AL} target="_blank" rel="noopener" tabindex="-1">{u.cubukAl}</a>
+        <a class="ks-btn ks-btn--ana" href={WA_DEMO} target="_blank" rel="noopener" tabindex="-1">{u.cubukDemo}</a>
+        <a class="ks-btn ks-btn--ikinci" href={WA_AL} target="_blank" rel="noopener" tabindex="-1">{u.cubukAl}</a>
       </div>
     </div>
 
@@ -450,6 +530,7 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
 </Base>
 
 <script>
+  import { laminatHesap, type KasaTuru } from "../lib/laminat-hesap";
   const kur = () => {
     const kok = document.querySelector<HTMLElement>("[data-ks]");
     if (!kok || kok.dataset.kuruldu) return;
@@ -506,6 +587,66 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
     }
 
     /* Kapı başına lisans bedeli: yalnız bölme */
+    /* Videolar: tıklayınca kapak yerine video gelir ve sesli oynar; biri başlayınca öteki durur */
+    kok.querySelectorAll<HTMLAnchorElement>("[data-video]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const v = document.createElement("video");
+        v.src = a.dataset.video!;
+        v.poster = a.dataset.poster!;
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = "auto";
+        v.setAttribute("aria-label", a.getAttribute("aria-label") || "");
+        v.addEventListener("play", () => kok.querySelectorAll("video").forEach((o) => o !== v && o.pause()));
+        a.replaceWith(v);
+        v.play().catch(() => {});
+      });
+    });
+
+    /* Laminat: bobin mi, plaka mı? */
+    const lh = kok.querySelector<HTMLFormElement>("[data-lh]");
+    if (lh) {
+      const d = lh.dataset;
+      const para = new Intl.NumberFormat(d.dil, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const say = new Intl.NumberFormat(d.dil, { maximumFractionDigits: 2 });
+      const bir = new Intl.NumberFormat(d.dil, { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+      const sonuc = lh.parentElement!.querySelector<HTMLElement>(".lh__sonuc")!;
+      const n = (ad: string) => { const x = parseFloat((lh.elements.namedItem(ad) as HTMLInputElement).value.replace(",", ".")); return Number.isFinite(x) && x >= 0 ? x : 0; };
+      const hesapla = () => {
+        const kasa = ((lh.elements.namedItem("kasa") as RadioNodeList).value || "L") as KasaTuru;
+        const adet = Math.min(5000, Math.round(n("adet")));
+        const s = laminatHesap({ adet, genislik: n("gen"), yukseklik: n("yuk"), kasa, bobin: { en: n("ben"), boy: n("bboy"), pay: n("bpay"), fiyat: n("bfiyat") }, plaka: { en: n("pen"), boy: n("pboy"), pay: n("ppay"), fiyat: n("pfiyat") } });
+        const yaz = (ad: "bobin" | "plaka") => {
+          const y = s[ad];
+          const k = sonuc.querySelector<HTMLElement>(`[data-lh-yol="${ad}"]`)!;
+          const tamam = !y.sigmadi && y.miktar > 0;
+          k.querySelector("[data-lh-tutar]")!.textContent = tamam ? `${para.format(y.tutar)} ${d.birim}` : "—";
+          k.querySelector("[data-lh-miktar]")!.textContent = y.sigmadi ? d.sigmadi! : !tamam ? "" : ad === "bobin" ? `${say.format(y.miktar)} ${d.m}${y.adet ? ` · ${y.adet} ${d.rulo}` : ""}` : `${y.miktar} ${d.plaka}`;
+          const yuzde = d.dil === "tr-TR" ? `%${bir.format(y.fire)}` : `${bir.format(y.fire)}%`;
+          k.querySelector("[data-lh-fire]")!.textContent = tamam ? `${yuzde} ${d.fire}` : "";
+          k.classList.remove("ucuz");
+          return tamam ? y.tutar : null;
+        };
+        const b = yaz("bobin"), p = yaz("plaka");
+        const karar = sonuc.querySelector<HTMLElement>("[data-lh-karar]")!;
+        karar.textContent = "";
+        if (b !== null && p !== null && (b > 0 || p > 0)) {
+          const fark = Math.abs(b - p);
+          if (fark < 0.005) karar.textContent = d.esit!;
+          else {
+            const ad = b < p ? "bobin" : "plaka";
+            sonuc.querySelector(`[data-lh-yol="${ad}"]`)!.classList.add("ucuz");
+            karar.textContent = `${sonuc.querySelector(`[data-lh-yol="${ad}"] .lh__kad`)!.textContent}: ${d.ucuz} · ${d.fark} ${para.format(fark)} ${d.birim}`;
+          }
+        }
+        sonuc.querySelector("[data-lh-parca]")!.textContent = adet > 0 ? d.parca!.replace("{n}", String(s.parcaAdet)).replace("{e}", say.format(s.parcaEn)).replace("{b}", say.format(s.parcaBoy)) : "";
+      };
+      lh.addEventListener("input", hesapla);
+      lh.addEventListener("change", hesapla);
+      hesapla();
+    }
+
     const hs = kok.querySelector<HTMLElement>("[data-hesap]");
     if (hs) {
       const g = hs.querySelector<HTMLInputElement>("[data-hesap-giris]")!;
@@ -905,4 +1046,57 @@ const adimGorsel = ["ks-ekran-patlat", "", "ks-ekran-teklif"];
   @media (prefers-reduced-motion: reduce) {
     .ks *, .ks *::before, .ks *::after { animation: none !important; transition: none !important; }
   }
+
+  /* ---- 1 Oca 2027: kapı başına fiyat, videolar, laminat hesabı, kapalı listeler ---- */
+  .h__kapibasi { margin: 0.45rem 0 0; font-size: 0.92rem; color: var(--c-text-soft, #d9cfbf); }
+  .h__kapibasi a { color: #ffd77a; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+  .ks-vsira { margin-top: 2.6rem; }
+  .ks-vsira__ust { margin: 0 0 1rem; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: #f0b93a; text-align: center; }
+  .ks-vsira__kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 270px)); justify-content: center; gap: clamp(0.9rem, 3vw, 2.2rem); }
+
+  .lh__duzen { display: grid; gap: 1.6rem; align-items: start; }
+  @media (min-width: 1000px) { .lh__duzen { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr) 230px; } }
+  @media (min-width: 700px) and (max-width: 999px) { .lh__duzen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .lh__video { grid-column: 1 / -1; justify-self: center; } }
+  .lh__video { display: flex; justify-content: center; }
+  .lh__form { display: grid; gap: 1rem; padding: 1.3rem; border-radius: 20px; border: 1px solid var(--w-line); background: rgba(255, 255, 255, 0.03); }
+  .lh__form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0.6rem; min-width: 0; }
+  .lh__form legend { font-weight: 700; color: var(--c-text); margin-bottom: 0.5rem; font-size: 1rem; }
+  .lh__iki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--w-line); }
+  .lh__form label:not(.lh__secim) { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--c-text-faint); }
+  .lh__form input[type="number"] { width: 100%; min-width: 0; padding: 0.6rem 0.7rem; border-radius: 10px; border: 1px solid var(--w-line); background: rgba(0, 0, 0, 0.35); color: var(--c-text); font: inherit; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .lh__form input[type="number"]:focus { border-color: #f0b93a; outline: none; }
+  .lh__kasa { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--c-text-faint); }
+  .lh__kasa > span { width: 100%; }
+  .lh__secim { position: relative; cursor: pointer; }
+  .lh__secim input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .lh__secim i { display: inline-block; font-style: normal; padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid var(--w-line); color: var(--c-text); font-size: 0.88rem; }
+  .lh__secim input:checked + i { border-color: #f0b93a; background: var(--w-wash); }
+  .lh__secim input:focus-visible + i { outline: 2px solid var(--c-focus, #f0b93a); outline-offset: 2px; }
+  .lh__ornek { margin: 0; font-size: 0.8rem; color: var(--c-text-faint); }
+  .lh__sonuc { display: grid; gap: 0.9rem; }
+  .lh__kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+  .lh__k { padding: 1rem; border-radius: 18px; border: 1px solid var(--w-line); background: rgba(255, 255, 255, 0.03); transition: border-color 0.25s, background 0.25s; min-width: 0; }
+  .lh__k.ucuz { border-color: #f0b93a; background: linear-gradient(160deg, rgba(240, 185, 58, 0.16), rgba(240, 185, 58, 0.03)); }
+  .lh__k p { margin: 0; }
+  .lh__kad { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-text-faint); }
+  .lh__tutar { margin-top: 0.35rem !important; font-size: clamp(1.05rem, 0.85rem + 0.6vw, 1.4rem); font-weight: 800; color: var(--c-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lh__k.ucuz .lh__tutar { color: #ffd77a; }
+  .lh__miktar, .lh__fire { font-size: 0.88rem; color: var(--c-text-soft, #d9cfbf); margin-top: 0.2rem !important; }
+  .lh__karar { margin: 0; min-height: 1.4em; font-weight: 700; color: #ffd77a; }
+  .lh__parca, .lh__varsay { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--c-text-faint); }
+
+  .ks-ac { margin-top: 1.4rem; }
+  @media (min-width: 1000px) { .ks-ayar > .ks-ac { margin-top: 0; align-self: center; } .ks-ayar > .ks-ac[open] { align-self: start; } .ks-ayar > .ks-ac > summary { justify-content: flex-start; } }
+  .ks-ac > summary { list-style: none; cursor: pointer; display: flex; justify-content: center; }
+  .ks-ac > summary::-webkit-details-marker { display: none; }
+  .ks-ac > summary span { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.3rem; border-radius: 999px; border: 1px solid var(--w-line); color: var(--c-text); background: rgba(255, 255, 255, 0.04); font-weight: 600; }
+  .ks-ac > summary span::after { content: ""; width: 0.5em; height: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.15em) rotate(45deg); transition: transform 0.2s; }
+  .ks-ac > summary:hover span { border-color: #f0b93a; background: var(--w-wash); }
+  .ks-ac > summary:focus-visible span { outline: 2px solid var(--c-focus, #f0b93a); outline-offset: 3px; }
+  .ks-ac__kapa { display: none !important; }
+  .ks-ac[open] .ks-ac__ac { display: none !important; }
+  .ks-ac[open] .ks-ac__kapa { display: inline-flex !important; }
+  .ks-ac[open] > summary span::after { transform: translateY(0.1em) rotate(-135deg); }
+  .ks-ac[open] > summary { margin-bottom: 1.4rem; }
 </style>
